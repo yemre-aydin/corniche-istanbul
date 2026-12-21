@@ -1,0 +1,3046 @@
+/* ==========================================================================
+   CORNICHE İSTANBUL — style.css
+   Kaynak: Corniche_Web_1_Bilgisayar.md (1024px+) ve Corniche_Web_2_Cep_Telefonu.md (1024px altı)
+   ========================================================================== */
+
+:root {
+  /* Palet değişimi (2026-11-15, Emel Hanım talimatı — ilk tur): site genelinde
+     açık zemin + bronz vurgu paleti tamamen kaldırıldı, her sayfa artık siyah
+     zeminli. Eski 8 token (kum/bej/vizon/taupe/kahve/bronz/siyah/beyaz)
+     kodun hiçbir yerinde kalmadı.
+     Palet SON HALİ (2026-11-15, aynı gün ikinci tur — antrasit/gri deneme
+     iptal, siyah+gümüş kesinleşti): --cerceve → --kart (aynı hex #33312E,
+     sadece adı değişti — kart iç zemini / boş placeholder kutular).
+     --gri (#8C8882) kaldırıldı, rolü (çerçeve/elips çizgisi/alt çizgi/aktif
+     menü göstergesi) yeni --gumus (#C8C8C6) token'ına geçti. --yazi hex'i de
+     güncellendi (#F3F0EA → #F2F2F2). --zemin/--beyaz/--acikgri değişmedi. */
+  --zemin:   #171717;
+  /* 2026-12-08 müşteri revizyonu (madde 3) — kahverengimsi --kart (#33312E)
+     reddedildi: footer zemini ve açılır menü paneli artık nötr antrasit
+     (#2A2A2A). Kalın --kart çerçeve bantları da aynı turda tamamen kaldırıldı
+     (bkz. "FOTOĞRAF ÇERÇEVELERİ" bölümü) — --kart bundan sonra SADECE yüzey
+     (footer/menü/dropdown/boş placeholder zemini) için kullanılıyor. */
+  --kart:    #2A2A2A;
+  --gumus:   #C8C8C6;
+  --yazi:    #F2F2F2;
+  --beyaz:   #FFFFFF;
+  --acikgri: #B5B1AB;
+  /* --kart-galeri artık --kart ile AYNI değer (#2A2A2A) — ayrı tonlama
+     ihtiyacı kalmadı (eski kalın galeri çerçevesi madde 4/6 ile kaldırıldı),
+     token sadece geriye dönük uyumluluk için tutuluyor. */
+  --kart-galeri: #2A2A2A;
+
+  /* madde 7 (2026-12-10) — 88->96px: logo 56->80px büyüdüğü için header'a
+     makul bir dikey pay (8px üst/alt) bırakmak amacıyla büküldü. main.js'teki
+     initHeroRingDesktop() içindeki HEADER_H sabiti (sadece güvenli alan payı,
+     halka geometrisinin kendisi değil) bu değerle senkron güncellendi. */
+  --header-h: 96px;
+  --content-max: 1280px;
+  --side-pad: 56px;
+  /* 2026-12-08 müşteri revizyonu (madde 8) — bölümler arası boşluk
+     120px'ten 80px'e indirildi (mobil 72->56). --title-gap YENİ bir token:
+     sayfa başlığı (h1) ile altındaki İLK içerik bloğu arasındaki boşluk,
+     eski section-gap'in (120/72) YARISI — bilerek section-gap'ten ayrı,
+     çünkü müşteri bu ikisini iki farklı talimat olarak verdi. */
+  --section-gap: 80px;
+  /* 2026-12-10 müşteri revizyonu (madde 4) — tipografi/dikey boşluk
+     standardizasyonu: sayfa başlığı (h1) 44->40px, bölüm başlığı (h2)
+     32->26px, gövde metni zaten 17px (değişmedi). --title-gap artık SADECE
+     "başlık -> hemen altındaki içerik" boşluğu (60/36 -> tek değer 16px).
+     Yeni --desc-gap token: "açıklama -> bir sonraki bölüm başlığı" boşluğu
+     (60/36 -> tek değer 56px) — eskiden title-gap ile aynı tokendı, artık
+     ayrı (ör. koleksiyon kategori sayfalarında .collection-app-section). */
+  --title-gap: 16px;
+  --desc-gap: 56px;
+  --heading-gap: 24px;
+  --grid-gap: 32px;
+  /* Fotoğraflar arası boşluk (madde 4) — galeri/koleksiyon/basın ızgaraları
+     için tek token, eski 32/16/12 karışıklığının yerine. */
+  --photo-gap: 24px;
+  /* Fotoğraf çerçevesi (madde 2, 2026-12-10 4. tur müşteri revizyonu) — eski
+     metalik gümüş GRADYAN çerçeve ("neredeyse beyaz" görünüyordu, metal
+     etkisi kaybolmuştu) kaldırıldı. Artık düz 2px çizgi, sitenin zaten var
+     olan --gumus (#C8C8C6) token'ı (ayrı bir renk icat edilmedi, token
+     sistemi büyütülmedi). border-image yerine border-color kullanılıyor —
+     tek renk için border-image'e gerek yok, border: ... solid var(--gumus)
+     yeterli. --frame-gradient token'ı artık hiçbir yerde kullanılmadığı için
+     kaldırıldı.
+     --frame-fill (yeni): çerçeve ile fotoğraf arasındaki 6px boşluğun rengi,
+     eskiden saf siyah (#000) — müşteri "simsiyah kaldı, metal etkisi
+     kayboluyor" dedi. Artık ılık antrasit #33312E (sitenin --kart token'ından
+     KASITLI olarak ayrı/farklı hex — müşteri bu tam değeri verdi, --kart
+     başka bir amaç için başka bir tona güncellenmişti, ikisini karıştırmamak
+     için ayrı token). */
+  --frame-border: 2px;
+  --frame-gap: 6px;
+  --frame-fill: #33312E;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-h: 64px;
+    --side-pad: 20px;
+    --section-gap: 56px;
+    --title-gap: 16px;
+    --desc-gap: 56px;
+    --heading-gap: 16px;
+    --grid-gap: 12px;
+    --photo-gap: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --side-pad: 40px;
+    --section-gap: 64px;
+  }
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+button { font-family: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+input, textarea { font-family: inherit; }
+
+h1, h2, h3 {
+  /* 2026-12-08 müşteri revizyonu (madde 1) — başlık/gövde ayrımı GERİ GELDİ:
+     h1/h2/h3 + proje/kategori adları + menü ana başlıkları artık Cormorant
+     Garamond (serif, düz/italik DEĞİL, kalınlık 500). Gövde metni/buton/
+     etiketler Jost'ta kalıyor. Google Fonts linki artık TÜM sayfalarda
+     Cormorant Garamond'u da yüklüyor (eskiden sadece index.html'de vardı).
+     İSTİSNA: CORNICHE marka logotype'ı görsel logo (PNG), bu kurala dahil
+     değil — ona ayrıca dokunulmadı. */
+  font-family: 'Cormorant Garamond', serif;
+  font-style: normal;
+  font-weight: 500;
+  margin: 0;
+  color: var(--beyaz);
+}
+/* Başlık boyutları (madde 2, 2026-12-08 / madde 4, 2026-12-10) — SADECE 3
+   tipografi boyutu ilkesi: sayfa başlığı (h1) 40px, bölüm başlığı (h2) 26px,
+   gövde metni 17px (body, değişmedi). h3 ayrı bir ölçü olarak kalıyor (kart
+   başlıkları vb. zaten kendi küçük ölçülerini kullanıyor, h3'ü doğrudan
+   kullanan az sayıda yer var) — telefon: h1 32 / h2 26 / h3 20. */
+h1 { font-size: 40px; line-height: 1.1; }
+h2 { font-size: 26px; line-height: 1.2; }
+h3 { font-size: 24px; line-height: 1.25; }
+@media (max-width: 1023px) {
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 20px; }
+}
+
+.intro-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+  /* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+     okunuyordu, var(--yazi) (neredeyse beyaz) yapıldı. */
+  color: var(--yazi);
+}
+.intro-line .tagline-en {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+p { max-width: 640px; }
+
+:focus-visible {
+  outline: 1px solid var(--gumus);
+  outline-offset: 4px;
+}
+
+/* Tarayıcı varsayılan mavi vurgu/seçim rengi kaldırılır */
+::selection { background: var(--yazi); color: var(--zemin); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- layout ---------- */
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+}
+
+main { display: block; }
+
+section + section,
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section-heading { margin-bottom: var(--heading-gap); }
+
+.dark-theme { background: var(--zemin); color: var(--yazi); }
+.dark-theme h1, .dark-theme h2, .dark-theme h3 { color: var(--beyaz); }
+
+/* ---------- görsel yer tutucu ----------
+   Gerçek fotoğrafı henüz olmayan her alan antrasit zemin + açık gri etiket
+   kullanır. İnce 1px gümüş çizgi (madde 3/4'teki kalın kahverengi/antrasit
+   bant KALKTI — placeholder'lar da aynı kurala uyuyor, sadece çerçeve yok,
+   hafif bir dış çizgi var ki boş alan "koptuğu" hissi vermesin). */
+.img-ph {
+  background: var(--kart);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acikgri);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--gumus);
+}
+.img-ph span { opacity: 0.85; }
+
+/* ==========================================================================
+   FOTOĞRAF ÇERÇEVELERİ — TEK STİL (2026-12-08 müşteri revizyonu, madde 4;
+   2026-12-10 4. tur müşteri revizyonu, madde 2 — çizgi + boşluk rengi)
+   Eski kalın antrasit/kahverengi bant (10px/8px) TAMAMEN KALKTI. Artık her
+   gerçek fotoğraf: düz 2px --gumus (#C8C8C6) çizgi (eski border-image
+   gradyanı kaldırıldı — müşteri "neredeyse beyaz görünüyor, metal etkisi
+   kayboluyor" dedi) + fotoğraf ile çerçeve arasında 6px --frame-fill
+   (#33312E, ılık antrasit) boşluk (eski saf SİYAH #000 — müşteri "boşluk
+   simsiyah kalıyor" dedi). İkisi de --frame-border/--frame-gap/--frame-fill
+   token'larıyla tek yerden yönetiliyor.
+   Teknik: border + padding doğrudan <img>'in kendisine uygulanıyor — ayrı
+   bir sarmalayıcı <div> gerekmiyor (img'in box-sizing:border-box content-
+   box'ı otomatik küçülüyor, padding alanı arka plan rengini gösteriyor).
+   object-fit:cover/contain kullanan kutularda da aynen çalışır çünkü
+   border+padding, width/height'tan DÜŞÜLÜYOR, taşma olmuyor.
+   Hover: çerçeve biraz parlar + kart %3 büyür, 0.3s yumuşak geçiş — her kart
+   tipi için ayrı :hover kuralı aşağıda (her kartın kendi "büyüsün" alanı
+   farklı: .project-card, .collection-card, .press-card, .product-photo...).
+   Ring kartları ve mobil "atlıkarınca" kendi 3B box-shadow çerçevesini
+   kullanmaya devam ediyor (3B/absolute iç katmanlar border-image ile
+   bozulur) — onlar zaten ayrı, bkz. ANA SAYFA HALKASI bölümü. ========== */
+.project-card .card-photo img,
+.detail-related .card-photo img,
+.collection-card img,
+.press-card .cover-photo img,
+.about-grid img,
+.about-photo img,
+.detail-hero img,
+.before-after img,
+.gallery-photo img {
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.project-card:hover .card-photo img,
+.detail-related .project-card:hover .card-photo img,
+.collection-card:hover img,
+.press-card a:hover .cover-photo img,
+.about-photo:hover img,
+.gallery-photo:hover img {
+  filter: brightness(1.12);
+  transform: scale(1.03);
+}
+
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+.ratio-1-1 { aspect-ratio: 1 / 1; }
+.ratio-16-10 { aspect-ratio: 16 / 10; }
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  z-index: 500;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.site-header.is-scrolled {
+  background: var(--zemin);
+  border-bottom-color: var(--gumus);
+}
+.site-header.theme-dark {
+  background: var(--zemin);
+}
+.site-header.theme-dark.is-scrolled {
+  background: var(--zemin);
+  border-bottom-color: var(--gumus);
+}
+
+.header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo { display: flex; align-items: center; }
+/* madde 7 (2026-12-10 müşteri revizyonu) — logo tekrar ~80px'e büyütüldü
+   (önceki tur 56px'e küçültmüştü, "C" harfi üst kenara yapışıyor diye) —
+   müşteri net şekilde 80px istedi. Kırpma riskini --header-h üzerinden
+   ölçüp CDP ile doğrula (bkz. test notları); gerekirse --header-h ayrıca
+   büyütülebilir. */
+.header-logo img { height: 80px; width: auto; }
+.header-logo.is-hidden { visibility: hidden; }
+
+/* madde 5 (2026-12-10) — breadcrumb artık header'da, logonun hemen sağında:
+   "Logo | Projeler / Konut". İnce dikey ayraç + Jost 14px gümüş metin.
+   Mobilde (hamburger genişliği, <1024px) tamamen gizli — bkz. aşağıdaki
+   medya sorgusu. */
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-bc-sep {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: var(--gumus);
+  opacity: 0.6;
+}
+.header-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--gumus);
+}
+.header-breadcrumb a { color: var(--gumus); border-bottom: 1px solid transparent; }
+.header-breadcrumb a:hover { color: var(--beyaz); border-color: var(--gumus); }
+.header-breadcrumb .bc-sep { color: var(--acikgri); opacity: 0.6; }
+.header-breadcrumb .bc-current { color: var(--acikgri); }
+.header-breadcrumb:empty,
+.header-breadcrumb:empty + .header-bc-sep,
+.header-left:has(.header-breadcrumb:empty) .header-bc-sep { display: none; }
+@media (max-width: 1023px) {
+  .header-bc-sep, .header-breadcrumb { display: none; }
+}
+
+/* masaüstü menü */
+.nav-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  /* Tüm sayfalarda masaüstü (>=1024px) header artık eski yatay menü çubuğunu
+     değil, Emel Hanım'ın konsept görseliyle aynı hamburger + TR/EN görünümünü
+     kullanıyor (önceden sadece ana sayfadaydı). Menü öğeleri CSS ile gizli;
+     gerçek içerikleri aşağıdaki .menu-panel-home panelinde. */
+  .nav-desktop .menu-list {
+    display: none;
+  }
+  .nav-desktop .menu-item {
+    position: relative;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--yazi);
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .site-header.theme-dark .nav-desktop .menu-item { color: var(--yazi); }
+  .nav-desktop .menu-item:hover,
+  .nav-desktop .menu-item.is-active { color: var(--beyaz); border-color: var(--gumus); }
+  .site-header.theme-dark .nav-desktop .menu-item:hover,
+  .site-header.theme-dark .nav-desktop .menu-item.is-active { color: var(--beyaz); border-color: var(--gumus); }
+
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    /* eski margin-left:48px kaldırıldı (2026-11-15 ikinci tur) — bu boşluk
+       .menu-list'i (artık her sayfada kalıcı display:none) lang-switch'ten
+       ayırmak içindi; menu-list hiç görünmediği için sadece TR/EN'in solunda
+       kullanılmayan görünmez bir boşluğa dönüşmüştü. */
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+  }
+  .lang-switch .lang-sep { color: var(--yazi); }
+  .lang-switch button { color: var(--yazi); font-weight: 400; }
+  .lang-switch button.is-active { color: var(--beyaz); font-weight: 500; }
+  .site-header.theme-dark .lang-switch button { color: var(--yazi); }
+  .site-header.theme-dark .lang-switch button.is-active { color: var(--beyaz); }
+
+  /* madde 3 (2026-12-10 müşteri revizyonu) — ESKİ davranış (hemen altta,
+     yalnızca body[data-page="home"] için korunuyor) .header-right'ı viewport
+     kenarına göre (position:absolute; right:var(--side-pad)) konumlandırıyordu.
+     Bu, SADECE ana sayfadaki full-bleed .ring-corner-right ile hizalamak için
+     gerekliydi (bkz. aşağıdaki home-özel kural). İÇ SAYFALARDA ise bu aynı
+     yöntem hamburger'ı her zaman gerçek viewport kenarına sabitliyordu, ama
+     kart ızgaraları (.project-grid vb.) --content-max (1280px) ile sınırlı
+     container İÇİNDE, geniş ekranlarda (>1280+2*56px) ortalanıyor — iki
+     referans kutusu farklı olduğu için hamburger kartların sağ kenarıyla
+     hizalı DEĞİLDİ (müşteri şikayeti). Çözüm: iç sayfalarda .header-right
+     artık header-inner'ın (zaten .container ile birebir aynı max-width/
+     padding kutusunu kullanan) NORMAL flex akışında kalıyor — bu da onu
+     otomatik olarak container'ın (ve içindeki kart ızgaralarının) sağ
+     kenarıyla aynı hizaya getiriyor. */
+  .header-right {
+    display: flex;
+    align-items: center;
+  }
+  .nav-desktop { order: 1; margin-right: 32px; }
+  .menu-burger { display: flex; order: 2; }
+
+  /* Ana sayfaya özel: eski viewport-kenarı davranışı (2026-11-15 ikinci tur,
+     Emel Hanım talimatı) burada korunuyor — ring-corner-right full-bleed
+     olduğu için hamburger'ın onunla hizalı kalması için bu sayfada hâlâ
+     gerekli. */
+  body[data-page="home"] .header-right {
+    position: absolute;
+    top: 0;
+    right: var(--side-pad);
+    height: 100%;
+  }
+}
+
+/* koleksiyon açılır menü */
+.has-dropdown { position: relative; }
+.dropdown-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--zemin);
+  border: 1px solid var(--gumus);
+  padding: 20px 24px;
+  min-width: 220px;
+  z-index: 10;
+}
+.has-dropdown:hover .dropdown-panel,
+.has-dropdown:focus-within .dropdown-panel { display: block; }
+.dropdown-panel ul { display: flex; flex-direction: column; gap: 14px; }
+.dropdown-panel a {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  white-space: nowrap;
+  border-bottom: 1.5px solid transparent;
+  padding-bottom: 2px;
+}
+.dropdown-panel a:hover { color: var(--beyaz); border-color: var(--gumus); }
+
+/* mobil hamburger */
+.menu-burger {
+  width: 44px; height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.menu-burger .bar {
+  width: 30px; height: 2px;
+  background: var(--beyaz);
+}
+.site-header.theme-dark .menu-burger .bar { background: var(--beyaz); }
+
+@media (max-width: 1023px) {
+  /* madde 2 (2026-12-10, 2. tur) — 32px çok küçük kalıyordu (müşteri geri
+     bildirimi), 44px'e büyütüldü. Mobil header 64px (bkz. --header-h), flex
+     align-items:center ile dikey ortalanıyor, (64-44)/2=10px boşluk kalıyor —
+     kırpma riski yok. */
+  .header-logo img { height: 44px; }
+}
+
+/* Ana sayfada (masaüstü) ortada büyük logo olduğu için solda küçük logo yok;
+   mobilde ortada büyük logo olmadığından header logosu her sayfada görünür. */
+@media (min-width: 1024px) {
+  body[data-page="home"] .header-logo { visibility: hidden; }
+}
+
+/* ==========================================================================
+   MOBİL MENÜ PANELİ
+   ========================================================================== */
+.menu-panel {
+  position: fixed;
+  top: 0; right: 0;
+  width: 100%; height: 100%;
+  background: var(--kart);
+  transform: translateX(100%);
+  transition: transform 300ms ease-out;
+  z-index: 1000;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+.menu-panel.is-open { transform: translateX(0); }
+body.menu-open { overflow: hidden; }
+
+.menu-panel-top {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-panel-top img { height: 32px; }
+.menu-panel-close {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.menu-panel-close span {
+  position: absolute;
+  width: 22px; height: 2px;
+  background: var(--beyaz);
+}
+.menu-panel-close span:nth-child(1) { transform: rotate(45deg); }
+.menu-panel-close span:nth-child(2) { transform: rotate(-45deg); }
+
+.menu-panel-list {
+  margin-top: 44px;
+}
+.menu-panel-item {
+  border-bottom: 1px solid var(--gumus);
+}
+.menu-panel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  /* madde 5 (2026-12-08) — mobil panelde de aynı 19-20px/satır aralığı
+     sıkılaştırması uygulandı (.menu-panel-home ile tutarlı). Mobil panel
+     tam ekran olduğu için genişlik/28vw kuralı burada geçerli değil. */
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--yazi);
+  padding: 12px 0;
+}
+.menu-panel-link.is-active { color: var(--beyaz); }
+.menu-panel-item .toggle-sign { color: var(--gumus); font-size: 20px; }
+
+.menu-panel-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 250ms ease;
+}
+.menu-panel-sub.is-open { max-height: 300px; }
+.menu-panel-sub ul { padding: 0 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.menu-panel-sub a {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--acikgri);
+}
+
+.menu-panel-contact {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-panel-contact a,
+.menu-panel-contact span {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--acikgri);
+}
+
+.menu-panel-lang {
+  margin-top: auto;
+  padding: 28px 0;
+  display: flex;
+  gap: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+}
+.menu-panel-lang button { color: var(--yazi); }
+.menu-panel-lang button.is-active { color: var(--beyaz); border-bottom: 1.5px solid var(--gumus); }
+/* madde 2 (2026-12-15 müşteri revizyonu) — mobil panelde (.menu-panel) dil
+   seçimi panelin ALTINDA kalıyordu (margin-top:auto); Projeler alt menüsü
+   eklenince (7 kategori) içerik uzadı, TR/EN görünür alanın dışında yarım
+   kalabiliyordu. Artık panelin EN ÜSTÜNDE, kapatma çarpısının altında sabit
+   satır — kaydırmaya bağlı değil, her zaman görünür. */
+.menu-panel-lang-mobile-top {
+  margin-top: 0;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--gumus);
+}
+
+@media (min-width: 1024px) {
+  /* Eski mobil panel (Koleksiyon dahil) masaüstünde kapalı kalır — .menu-burger
+     burada artık gizlenmiyor, çünkü >=1024px'te de kullanılıyor (bkz. yukarıdaki
+     .header-right bloğu: display:flex; order:1). */
+  .menu-panel { display: none; }
+}
+
+/* ==========================================================================
+   MASAÜSTÜ (>=1024px) HAMBURGER PANELİ — TÜM SAYFALAR (Emel Hanım'ın konsept
+   görseli). Mobildeki .menu-panel'den bilerek ayrı: iki dilli (TR büyük + EN
+   küçük), Koleksiyon / adres / telefon yok, sadece 5 öğe + altta tekrar TR/EN.
+   Her sayfada mevcut; sadece >=1024px genişlikte kullanılır (<1024 gizli,
+   orada mobildeki eski .menu-panel aynen çalışmaya devam ediyor).
+   ========================================================================== */
+.menu-panel-home {
+  position: fixed;
+  top: 0; right: 0;
+  /* madde 5 (2026-12-08) — panel 420px'ten 340px'e indirildi ve ekranın
+     %28'ini geçmeyecek şekilde sınırlandı (Projeler alt menüsü açıkken
+     taşıyordu). Dar ekranlarda (ör. 1024-1100px) 28vw 340px'ten küçük
+     kalabilir, bu da istenen davranış (sınırı aşmamak). */
+  width: 340px;
+  max-width: 28vw;
+  height: 100%;
+  background: var(--kart);
+  transform: translateX(100%);
+  transition: transform 300ms ease-out;
+  z-index: 1000;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* Yan boşluk daraltıldı (56->36) — panel 340px'e indi, 56px pay çok fazla
+     kalıyordu (madde 5). */
+  padding: 0 36px;
+}
+.menu-panel-home.is-open { transform: translateX(0); }
+
+.menu-panel-home-top {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  /* Dil değiştirici artık panelin ALTINDA değil, burada (kapatma çarpısının
+     solunda) duruyor — bkz. .menu-panel-home-lang-top. */
+  justify-content: space-between;
+}
+.menu-panel-home-lang-top {
+  display: flex;
+  gap: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+}
+.menu-panel-home-lang-top button { color: var(--yazi); }
+.menu-panel-home-lang-top button.is-active { color: var(--beyaz); border-bottom: 1.5px solid var(--gumus); }
+
+.menu-panel-home-list { margin-top: 12px; }
+.menu-panel-home-item { border-bottom: 1px solid var(--gumus); }
+.menu-panel-home-item a {
+  display: block;
+  /* madde 5 — satır yüksekliği ~70px'ten 45-50px'e indirildi (padding 16->11,
+     ayrıca .mph-tr'nin kendi line-height'ı aşağıda sıkılaştırıldı). */
+  padding: 11px 0;
+}
+/* Projeler öğesindeki +/- işareti ile metni aynı satırda sağa/sola yaslamak
+   için tek satırlık flex sarmalayıcı — diğer (alt menüsüz) öğelerde kullanılmaz. */
+.menu-panel-home-item .mph-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-panel-home-item .mph-tr {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  /* Başlık fontu Cormorant Garamond'a geçti (item 1/10), 22px — mockup'taki
+     ince/zarif duruş korunuyor. İngilizce alt-başlık (.mph-en) kaldırıldı:
+     dil zaten üstteki TR/EN anahtarıyla seçiliyor, iki dili üst üste
+     göstermeye gerek yok. */
+  /* madde 5 (2026-12-08) — 22px'ten 19px'e indirildi (ana başlıklar 19-20px
+     aralığı), line-height body'den (1.7) alınmıyor, 1.15'e sıkıştırıldı —
+     ikisi birlikte satır yüksekliğini ~70px'ten 45-50px bandına indiriyor. */
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--beyaz);
+  transition: color 200ms ease;
+}
+/* Not: bronz vurgu rengi kaldırıldığı için (kritik kural, bkz. notlar) hover/
+   active durumunda metin rengi değişmiyor artık (zaten en parlak ton olan
+   beyazdı) — görsel geri bildirim alt çizgi/işaretlerden geliyor. */
+.menu-panel-home-item a:hover .mph-tr,
+.menu-panel-home-item a:focus-visible .mph-tr,
+.menu-panel-home-item a.is-active .mph-tr { color: var(--beyaz); }
+.menu-panel-home-item .toggle-sign { color: var(--gumus); font-size: 17px; }
+
+/* Projeler alt menüsü (masaüstü hamburger paneli) — mobildeki Koleksiyon
+   .menu-panel-sub mekaniğiyle aynı aç/kapa mantığı, sadece sınıf adı ayrı
+   (bu panelin kendi tipografisine göre stillendi). */
+.menu-panel-home-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 250ms ease;
+}
+.menu-panel-home-sub.is-open { max-height: 320px; }
+.menu-panel-home-sub ul { padding: 0 0 14px 2px; display: flex; flex-direction: column; gap: 10px; }
+.menu-panel-home-sub a {
+  display: block;
+  padding: 0;
+  font-family: 'Jost', sans-serif;
+  /* 14px'in altına inmesin (item 10) — mevcut 14px zaten alt sınırda. */
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--acikgri);
+}
+.menu-panel-home-sub a:hover,
+.menu-panel-home-sub a:focus-visible { color: var(--yazi); }
+
+@media (max-width: 1023px) {
+  .menu-panel-home { display: none; }
+}
+
+/* ==========================================================================
+   ANA SAYFA — HALKA (DESKTOP / TABLET)
+   Kartlar bir silindire sarılmış ince dilimlerden oluşur (gerçek kavis);
+   dönüş artık sayfa scroll'una değil, imleç halka alanının üstündeyken fare
+   tekerleğine bağlı (bkz. main.js initWheelRotate) — scroll'un kendisi halkanın
+   dışında her zaman normal çalışır. İmleç bir kartın üstüne gelince kart
+   öne/yukarı çıkar ve merkezdeki logo o kategorinin önizlemesine döner.
+   Yükseklik artık sabit min/max px ile sınırlı DEĞİL — main.js her yüklemede
+   ve resize'da section'ı gerçek window.innerHeight'a eşitliyor (bkz. geometry()
+   içindeki ring.style.height), ve halkanın tamamı (kartlar+etiketler) o
+   yükseklikte sığmıyorsa main.js (fitToViewport) .ring-scale'i ortadan
+   küçülterek hepsinin tek ekranda, scroll'suz görünmesini sağlıyor. */
+.hero-ring {
+  position: relative;
+  background: var(--zemin);
+  overflow: hidden;
+}
+
+.ring-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 50% 55%;
+}
+
+/* Taşma olduğunda main.js bu katmanın transform'unu scale(k) yapar — perspective
+   .ring-scene üzerinde kaldığı için 3B derinlik etkilenmeden sadece görünür
+   boyut küçülür. transform-origin merkez noktasıyla (ellipse/floor-sheen/center
+   hep %55 dikeyde) aynı, böylece küçültme halkanın merkezini kaydırmaz. */
+.ring-scale {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.ring-ellipse {
+  position: absolute;
+  /* --ring-cy, main.js (geometry()) tarafından header altı ile köşe linkleri
+     üstü arasındaki kullanılabilir dikey bandın tam ortasına göre hesaplanıp
+     yazılıyor — sabit %55 üstte/altta eşit olmayan boşluk bırakıyordu
+     (üst payı 112px, alt payı 64px farklı olduğu için). Değer yoksa %55'e
+     düşer (JS çalışmazsa bile düzen bozulmaz). */
+  top: var(--ring-cy, 55%);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* 2026-11-15 ikinci tur (Emel Hanım): artık özel hex değil, gümüş token —
+     kalınlık 1px'ten 1.5px'e çıkarıldı. */
+  border: 1.5px solid var(--gumus);
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Emel Hanım'ın görselindeki hafif parlak zemin yansıması — birebir fotogerçekçi
+   yansıma yerine (spec'in izin verdiği gibi) yaklaşık bir gradient/opaklık efekti. */
+.ring-floor-sheen {
+  position: absolute;
+  top: var(--ring-cy, 55%);
+  left: 50%;
+  width: 74%;
+  height: 48%;
+  transform: translate(-50%, -34%);
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.14) 42%, rgba(255,255,255,0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ring-gallery {
+  position: absolute;
+  top: var(--ring-cy, 55%);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 1;
+}
+
+.ring-item {
+  position: absolute;
+  top: 0; left: 0;
+  display: block;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.ring-card3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* madde 1 (2026-12-10 müşteri revizyonu) — eski "iki katman box-shadow"
+     çerçeve (8px --kart boşluk + 9px --gumus çizgi) TAMAMEN KALDIRILDI.
+     Artık sitenin TEK çerçeve sistemi burada da geçerli: --frame-border
+     (2px metalik gümüş gradyan) + --frame-gap (6px siyah boşluk), border-
+     image + padding ile. box-sizing:border-box olduğu için ring-card3d'nin
+     DIŞ kutusu (inset:0, yani .ring-item'ın boyutu — hit-testing/geometri
+     bundan etkilenmiyor) aynı kalıyor; sadece İÇİNİN görünür alanı 2*(2+6)=
+     16px küçülüyor. .ring-face aşağıda inset:0 yerine inset:var(--frame-gap)
+     kullanacak şekilde güncellendi ki bu 6px boşluk gerçekten SİYAH görünsün
+     (absolute+inset:0 olan çocuklar padding'i yoksayar, bu yüzden padding
+     tek başına yetmezdi) — segmentlerin arka plan görüntüsü (w×h) değişmedi,
+     sadece görünen kutu ~16px küçüldüğü için kenarlarda çok hafif bir kırpma
+     olur (kart boyutuna göre ihmal edilebilir, CDP ile görsel kontrol et). */
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  transition: filter 300ms ease;
+}
+/* Hover/aktifte çerçeve "biraz parlar" (madde 1) — sitenin diğer fotoğraf
+   çerçeveleriyle aynı brightness konvansiyonu (bkz. FOTOĞRAF ÇERÇEVELERİ
+   bölümü, filter:brightness(1.12)). Büyüme/kalkma zaten JS'te (HOVER_SCALE/
+   HOVER_LIFT) yönetiliyor, burada sadece parlama. */
+.ring-item.is-active .ring-card3d {
+  filter: brightness(1.12);
+}
+.ring-face { position: absolute; inset: var(--frame-gap); transform-style: preserve-3d; }
+.ring-seg {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background-color: var(--kart);
+  backface-visibility: visible;
+  /* Parlaklık değeri burada SABİT değil — main.js (place()) her dilimin
+     3B "ışık alma" shade'ini (açıya göre) hover durumuna göre bir soluklaştırma
+     çarpanıyla (varsayılan .8, hover/aktifte 1) çarpıp inline filter olarak
+     yazıyor; CSS'teki değer sadece geçişi yumuşatıyor. */
+  transition: filter 350ms ease;
+}
+
+.ring-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  /* madde 1 (2026-12-13 müşteri revizyonu): 13px/açık gri çok silik/zor
+     okunuyordu — 16px/beyaz'a çıkarıldı. letter-spacing 0.18em'den
+     0.12em'e düşürüldü (16px'te taşma riskini azaltmak için, CDP ile
+     768-1920px arası doğrulandı). Bu etiket SADECE masaüstü halkasında
+     (initHeroRingDesktop) var — mobilde (<768px) ayrı bir bölüm
+     (initHeroRingMobile) kullanılıyor, bu kuraldan etkilenmiyor. */
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--beyaz);
+  pointer-events: none;
+}
+
+.ring-center {
+  position: absolute;
+  top: var(--ring-cy, 55%); left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.ring-center-logo { width: 340px; height: auto; }
+.ring-center-logo.is-placeholder {
+  width: 340px; height: 220px;
+  border: 1px dashed var(--gumus);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--acikgri);
+  font-size: 12px;
+}
+.ring-center-tagline {
+  margin-top: 20px;
+  max-width: 420px;
+}
+.ring-center-default,
+.ring-center-preview { transition: opacity 450ms ease; }
+.ring-center-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.ring-center.show-preview .ring-center-default { opacity: 0; }
+.ring-center.show-preview .ring-center-preview { opacity: 1; }
+/* item 11: hover'da merkez logosu soluyor, kategorinin kapak fotoğrafı
+   büyüyerek/belirerek onun yerine geçiyor (kategori adı altında duruyor —
+   .ring-preview-cat/.ring-preview-title zaten vardı). cat.img=null olan
+   kategorilerde (Sanat/Tekstil) main.js src atamıyor — img boş kalıp hiç
+   görünmüyor, sadece metin beliriyor (CSS tarafı dokunulmadan aynı kalıyor,
+   ekstra bir "resim yok" durumu yönetmeye gerek yok). */
+.ring-preview-img {
+  display: block;
+  /* madde 9a (2026-12-10) — 220px'ten 340px'e büyütüldü (müşteri talimatı),
+     yükseklik aynı 150/220 oranı korunarak (340*150/220≈232px) orantılı
+     büyütüldü. */
+  width: 340px;
+  height: 232px;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+}
+.ring-center.show-preview .ring-preview-img[src] {
+  opacity: 1;
+  transform: scale(1);
+}
+/* madde 9b (2026-12-10) — "Otel Projeleri" gibi kategori adı küçük etiket
+   (.ring-preview-cat, büyük harf) + büyük başlık (.ring-preview-title)
+   olarak İKİ KEZ görünüyordu, aynı metin. Küçük etiket kaldırıldı (gizlendi);
+   main.js hâlâ textContent'ini dolduruyor ama görünmüyor, kod sadeleştirmesi
+   ayrı bir görev — risksiz/geri alınabilir tek satır. */
+.ring-preview-cat {
+  display: none;
+}
+.ring-preview-title { margin-top: 10px; font-size: clamp(28px, 3vw, 40px); }
+.ring-preview-link {
+  display: inline-block;
+  pointer-events: auto;
+  margin-top: 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--beyaz);
+  border-bottom: 1.5px solid var(--gumus);
+  padding-bottom: 4px;
+}
+
+.ring-corner {
+  position: absolute;
+  bottom: 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--beyaz);
+  border-bottom: 1.5px solid var(--gumus);
+  padding-bottom: 6px;
+  z-index: 6;
+}
+.ring-corner-left { left: 56px; }
+.ring-corner-right { right: 56px; }
+
+@media (max-width: 1023px) {
+  .hero-ring { display: none; }
+  /* item 12: ızgara/halka geçişi sadece masaüstünde var — mobilde zaten
+     kendi dokun-sürükle halkası + ayrı "Tüm projeleri ızgara görünümünde
+     incele" linki (home-grid-fallback) var, bu yeni bölüm orada kullanılmıyor. */
+  .ring-grid-view { display: none !important; }
+}
+
+/* item 12: "Izgara görünümü" — CORNICHE_RING_CATEGORIES kartlarının düz
+   ızgara hâli (main.js initRingGridToggle doldurur). Varsayılan [hidden]
+   ile kapalı; toggle açınca main.js hidden'ı kaldırıyor. */
+.ring-grid-view {
+  position: relative;
+  padding: calc(var(--header-h) + 56px) var(--side-pad) 80px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.ring-grid {
+  /* madde 2/3 (2026-12-10) — sabit 1100px/margin:auto kaldırıldı, diğer tüm
+     ızgaralarla aynı kural: .ring-grid-view'in kendi side-pad'i zaten solu/
+     sağı hizalıyor, ekstra bir ortalama burada gereksiz kaymaya yol açıyordu. */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+.ring-grid-card {
+  display: block;
+  text-align: center;
+}
+.ring-grid-card .ring-grid-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--frame-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ring-grid-card .ring-grid-photo img,
+.ring-grid-card .ring-grid-photo .img-ph {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.ring-grid-card .ring-grid-photo img {
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.ring-grid-card:hover .ring-grid-photo img { filter: brightness(1.12); transform: scale(1.03); }
+.ring-grid-card .ring-grid-name {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--beyaz);
+}
+
+/* ==========================================================================
+   ANA SAYFA — MOBİL
+   Eski mobil halkanın (dokunup sürükle-döndür, eylemsizlikle yavaşlama,
+   odaktaki kart öne çıkar) taşınmış hâli — düz kartlı, küçük bir atlıkarınca.
+   ========================================================================== */
+.home-mobile {
+  display: flex;
+  flex-direction: column;
+  /* .ring-grid-view'den sonra gelen bir <section> olduğu için genel
+     "section + section { margin-top: var(--section-gap) }" kuralı burada da
+     geçerli olurdu — ama bu halka hero gibi davranıyor (masaüstü .hero-ring
+     gibi y=0'dan başlıyor, header'ın altını kendi padding-top'uyla
+     ayarlıyor), o yüzden bilerek sıfırlandı. Aksi halde "halka ilk ekranı
+     doldursun, footer'dan önce ölü alan kalmasın" isteği karşılanamıyordu —
+     fazladan 56px, min-height hesabını (100vh - header-h) aşıp footer'dan
+     önce boş alan bırakıyordu. */
+  margin-top: 0;
+  min-height: calc(100vh - var(--header-h));
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: 28px;
+  box-sizing: border-box;
+}
+@media (min-width: 1024px) { .home-mobile { display: none; } }
+
+.home-tagline-mobile {
+  flex: 0 0 auto;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* 2026-12-15 müşteri revizyonu (2. tur, "gülümseme" düzeni) — eski "yarım ay"
+   denemesinin (kartlar farklı açılarla eğik, yay çok sığ, altında boş alan)
+   yerine gerçek bir daire geometrisi geldi: main.js'te RADIUS = ekran
+   genişliğinin %60'ı olan tek bir dairenin ALT yayı üstünde 5 kart —
+   öndeki (0°) en altta/ortada/en büyük, yanındakiler (±34°) ve en
+   uçtakiler (±54°) küçülerek yukarı kalkıyor. Kartlar HİÇ eğilmiyor
+   (main.js place()'te rotation hiç set edilmiyor, geometry()'de bir kere
+   0'a sabitleniyor). .mobile-ring-wrap artık sabit yükseklik değil,
+   flex:1 ile .home-mobile'ın kalan tüm boyunu dolduruyor — halka ilk
+   ekranı doldursun, footer'dan önce ölü alan kalmasın diye. */
+.mobile-ring-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 260px;
+  margin-top: 12px;
+  overflow: hidden;
+  touch-action: none;
+}
+.mobile-ring-hitbox {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  touch-action: none;
+}
+.mobile-ring {
+  position: absolute;
+  left: 50%;
+  width: 0; height: 0;
+}
+.mr-item {
+  position: absolute;
+  top: 0; left: 0;
+}
+.mr-card {
+  display: block;
+  width: 100%; height: 100%;
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  overflow: hidden;
+  transition: filter 200ms ease, box-shadow 200ms ease;
+}
+.mr-card > a { display: block; width: 100%; height: 100%; }
+.mr-card.is-selected {
+  box-shadow: 0 10px 22px -14px rgba(0,0,0,0.4);
+  filter: brightness(1.12);
+}
+.mr-card-media,
+.mr-card-img { width: 100%; height: 100%; }
+.mr-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.mr-card-img span {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+  padding: 0 3px;
+}
+
+.mobile-ring-preview {
+  flex: 0 0 auto;
+  margin-top: 16px;
+  padding: 0 20px;
+  text-align: center;
+}
+.mrp-cat {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acikgri);
+}
+.mrp-title { margin-top: 4px; font-size: 26px; }
+.mrp-view {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--beyaz);
+  border-bottom: 1.5px solid var(--gumus);
+  padding-bottom: 4px;
+}
+/* madde 2 (2026-12-21 müşteri revizyonu) — ortadaki kart değişince
+   başlık/"incele +" yumuşak fade-out/fade-in ile değişsin (main.js
+   updatePreview, PREVIEW_FADE_MS=150 burayla eşleşmeli). */
+.mrp-cat, .mrp-title, .mrp-view { transition: opacity 0.15s ease; }
+.mrp-cat.mrp-fade-out, .mrp-title.mrp-fade-out, .mrp-view.mrp-fade-out { opacity: 0; }
+
+/* madde: düğmenin altında kaçıncı kartta olunduğunu gösteren noktalar,
+   onun altında (eski sağ üst) "Izgara görünümü +" — main.js (buildDots/
+   updatePreview) hangi noktanın aktif olduğunu .is-active ile işaretler. */
+.mrp-dots {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.mrp-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transition: background 200ms ease, transform 200ms ease;
+}
+.mrp-dot.is-active {
+  background: var(--gumus);
+  transform: scale(1.3);
+}
+.mrp-grid-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--beyaz);
+  border-bottom: 1.5px solid var(--gumus);
+  padding-bottom: 5px;
+}
+
+.home-grid-fallback { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-ring-wrap,
+  .mobile-ring-preview { display: none; }
+  .home-grid-fallback { display: block; margin-top: 32px; padding: 0 20px; }
+}
+
+/* tablet: masaüstü halka, kategoriye göre boyutlanmış kartlarla (JS içinde) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-mobile { display: none; }
+  .hero-ring { display: block; }
+}
+
+/* ==========================================================================
+   PROJE LİSTESİ / IZGARA
+   ========================================================================== */
+/* madde 7 (2026-12-10 müşteri revizyonu) — logo/header ile altındaki sayfa
+   içeriği arasındaki boşluk ~140px'ten (header-h 88 + 56 eski payı) 40px'e
+   indirildi (header-h büyüdüğü için gerçek görünür boşluk header'ın hemen
+   altında net 40px). Mobilde de aynı 40px'e sabitlendi (eski: 32px). */
+.page-head {
+  margin-top: calc(var(--header-h) + 40px);
+}
+@media (max-width: 1023px) {
+  .page-head { margin-top: calc(var(--header-h) + 40px); }
+}
+
+/* madde 1 (2026-12-10, 4. tur müşteri revizyonu) — kategori/koleksiyon
+   listeleme sayfalarında .page-head'in ilk elemanı eskiden .detail-back idi.
+   Geri linki artık SAYFA SONUNA taşındı (header'daki breadcrumb ile aynı
+   metni tekrarlıyordu — müşteri geri bildirimi: Mobilya'da iki kez
+   "Koleksiyon", Çocuk Odaları'nda iki kez "Projeler") — .page-head artık her
+   sayfada sadece başlığı (h1 + varsa kısa açıklama) içeriyor, standart
+   header-h+40px boşluğu geçerli.
+   madde 3 (2026-12-11 müşteri revizyonu) — koleksiyon/index.html hub
+   sayfasındaki istisna (geri linkinin üstte bırakılması) kaldırıldı, o sayfa
+   da artık diğerleriyle birebir aynı (.page-head--top-back/.detail-back--top
+   class'ları kullanılmıyor, silindi). */
+
+/* ==========================================================================
+   BREADCRUMB (madde 5, 2026-12-10 müşteri revizyonu) — eski "başlığın
+   üstünde" görünür şerit KALDIRILDI; görsel breadcrumb artık header'da,
+   logonun yanında (.header-breadcrumb, bkz. HEADER bölümü). main.js
+   (initBreadcrumb) aynı [data-breadcrumb] mount noktasını kullanmaya devam
+   ediyor, sadece DOM konumu değişti. Google için BreadcrumbList JSON-LD
+   şeması main.js tarafından sayfa <head>'ine ayrıca ekleniyor (görünmez). */
+
+.cat-tabs {
+  margin-top: var(--heading-gap);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.cat-tabs button {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid transparent;
+}
+.cat-tabs button.is-active { color: var(--beyaz); border-color: var(--gumus); }
+
+@media (max-width: 1023px) {
+  .cat-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+  }
+  .cat-tabs::-webkit-scrollbar { display: none; }
+  .cat-tabs button { font-size: 15px; white-space: nowrap; }
+}
+
+/* PAKET 2 madde 1 (2026-12-11) — kategori tanıtım metni, .child-rooms-intro
+   ile aynı stil/genişlik (müşteri "aynı stil" talimatı). Boş/içeriksizken
+   main.js textContent'i '' bırakıyor, :empty burada layout'ta yer kaplamasın
+   diye display:none yapıyor (Tüm Projeler görünümünde böyle). */
+.cat-intro {
+  margin-top: var(--heading-gap);
+  max-width: 640px;
+  /* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+     okunuyordu, var(--yazi) yapıldı. */
+  color: var(--yazi);
+}
+.cat-intro:empty { display: none; }
+.cat-intro + .project-grid { margin-top: 24px; }
+
+/* PAKET 4 (2026-12-11) — Hizmetlerimiz/Showroom/İletişim başlık altı giriş
+   metni, .cat-intro ile aynı stil, genel/paylaşılan isimle. */
+.page-intro {
+  margin-top: var(--heading-gap);
+  max-width: 640px;
+  /* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+     okunuyordu, var(--yazi) yapıldı. */
+  color: var(--yazi);
+}
+/* .page-intro + .showroom-hero kuralı 2026-12-14 müşteri revizyonu (madde 2)
+   ile kaldırıldı — showroom/index.html artık .collection-hero-split
+   kullanıyor, .showroom-hero elemanı yok. */
+.page-intro + .services-list { margin-top: calc(var(--section-gap) / 2); }
+/* 2026-12-14 müşteri revizyonu (ikinci tur, madde 1) — İletişim'de .page-intro artık
+   .contact-grid'in İÇİNDE (sol sütunun ilk elemanı), .contact-grid'in
+   kendisinin sibling'i değil; h1 doğrudan contact-grid'e bağlanıyor (bkz.
+   aşağıda h1 + .contact-grid), eski ".page-intro + .contact-grid" kuralı bu
+   yüzden kaldırıldı. */
+h1 + .contact-grid { margin-top: var(--heading-gap); }
+
+/* PAKET 2 madde 2 (2026-12-11) — otel referans listesi, sadece Otel
+   Projeleri kategorisinde main.js'teki [hidden] kontrolüyle görünür. */
+.hotel-reflist { margin-top: var(--section-gap); max-width: 640px; }
+.hotel-reflist h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+/* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+   okunuyordu, var(--yazi) yapıldı. */
+.hotel-reflist p { color: var(--yazi); margin: 0; }
+
+.project-grid {
+  /* Eskiden var(--section-gap) (120px masaüstü) — filtre sekmeleri ile ilk
+     görsel sırası arasında aşırı boş alan bırakıyordu (müşteri geri
+     bildirimi). ~2 satır yüksekliğine (gövde satır yüksekliği ~29px)
+     indirildi. */
+  margin-top: 48px;
+  /* madde 2/3 (2026-12-10 müşteri revizyonu) — eski max-width:1100px +
+     margin:auto KALDIRILDI: container (1168px kullanılabilir alan genelde)
+     1100px'ten geniş olduğunda bu kendi-kendini-ortalama, kartları h1/logo
+     ile aynı sol kenardan ~25-35px İÇERİ kaydırıyordu (madde 3 şikayeti).
+     Artık ızgara container'ın TAM genişliğini kullanıyor — sol kenarı h1/
+     logo ile, sağ kenarı hamburger ile birebir aynı hizada (ikisi de
+     --side-pad kullanıyor). Masaüstü 4 / tablet 3 / telefon 2 kart kuralı
+     (madde 2) aynen korunuyor; kart piksel genişliği artık container
+     genişliğine göre esniyor (sabit 1100px tavanı yok) — bütün ızgaralar
+     (project-grid/product-grid/gallery-grid/ring-grid) AYNI kuralı paylaşıyor. */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .project-grid { grid-template-columns: repeat(2, 1fr); gap: var(--photo-gap); }
+}
+/* Proje/kategori önizleme kartları — 4:3 kutu. Boşluk rengi (madde 3,
+   2026-12-08) saf siyah (#000) DEĞİL, sayfa zeminiyle aynı --zemin
+   (#171717) — görsel yüklenirken/object-fit:cover kenarında görünebilecek
+   kalan arka plan için (bunlar mekânda çekilmiş fotoğraflar, ürün-beyaz-
+   zemin kuralı #EDEBE8 burada geçerli değil, bkz. .product-photo-inner).
+   main.js .ratio-4-3 kullanıyor.
+   madde 3 (2026-12-10 4. tur müşteri revizyonu) — eskiden object-fit:contain
+   (fotoğraf asla kırpılmaz, dikey/portre kapaklar kutunun ortasında küçük
+   kalıp iki yanda boşluk bırakıyordu — müşteri geri bildirimi: Konut'ta 8
+   karttan 6'sı, Ticari'de Berkozan + Hukuk Bürosu). Artık object-fit:cover —
+   fotoğraf kartı TAMAMEN dolduruyor, ortadan kırpılıyor. SADECE bu küçük
+   ızgara önizlemeleri için: galeri/lightbox (.gallery-photo img) ve proje
+   detayının kendi kapağı (.detail-hero img) bu değişiklikten AYRI tutuldu,
+   kırpılmadan tam görünmeye devam ediyor (kendi object-fit:contain kuralları
+   başka selector'larda, bu bloğa dahil değiller) — bkz. madde 3 raporu. */
+.project-card .card-photo,
+.detail-related .card-photo {
+  background: var(--zemin);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.project-card .card-photo img,
+.detail-related .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Fotoğraf hover'ı artık ortak çerçeve kuralında (bkz. madde 4 bloğu) —
+   burada sadece henüz fotoğrafı olmayan .img-ph placeholder'lar için kalıyor. */
+.project-card .card-photo .img-ph { transition: transform 300ms ease; }
+.project-card:hover .card-photo .img-ph { transform: scale(1.03); }
+.project-card .small-label { margin-top: 16px; display: block; }
+/* Proje/kategori kart adları (madde 2) — 20px masaüstü / 18px mobil,
+   h3 varsayılanından (44/32→24/20) bilerek daha küçük, ayrı bir ölçü. */
+.project-card .card-title { margin-top: 6px; font-size: 20px; color: var(--beyaz); }
+@media (max-width: 1023px) {
+  .project-card .small-label { margin-top: 12px; }
+  .project-card .card-title { margin-top: 4px; font-size: 18px; }
+}
+/* Tüm Projeler ızgarasında (data-project-grid) "[Kategori]" satırı
+   kaldırıldığı için (bkz. main.js initProjectGrid) başlık doğrudan fotoğrafın
+   altına geliyor — small-label'ın bıraktığı aralığı (16px) korumak için
+   card-title'ın üst boşluğu burada ayrıca büyütüldü. Proje detayındaki
+   "Diğer Projeler" ızgarası (data-f-related) small-label'ı koruduğu için
+   bu kuraldan etkilenmiyor. */
+[data-project-grid] .card-title { margin-top: 16px; }
+@media (max-width: 1023px) {
+  [data-project-grid] .card-title { margin-top: 12px; }
+}
+
+.small-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acikgri);
+}
+.dark-theme .small-label { color: var(--acikgri); }
+
+/* ==========================================================================
+   PROJE DETAY (koyu tema)
+   ========================================================================== */
+/* madde 1 (2026-12-10, 4. tur müşteri revizyonu) — geri linki artık
+   sayfanın/bloğun EN ALTINDA (üstündeki içerikten section-gap kadar ayrık,
+   sola hizalı — inline-block zaten sola hizalı davranır, ekstra bir
+   text-align kuralı gerekmiyor). Footer'ın kendi margin-top'u (--section-gap,
+   bkz. SITE FOOTER) geri linki ile footer arasındaki boşluğu da ayrıca
+   sağlıyor, burada tekrar bir margin-bottom eklemeye gerek yok. */
+.detail-back {
+  display: inline-block;
+  margin-top: var(--section-gap);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  border-bottom: 1.5px solid var(--gumus);
+  padding-bottom: 2px;
+}
+@media (max-width: 1023px) {
+  .detail-back { font-size: 15px; }
+}
+/* madde 10 (2026-12-08) — kapak fotoğrafı kırpılmıyor: max-height artık
+   viewport'un %70'i (eskiden %75), ve kutu artık width:fit-content — dikey/
+   dar fotoğraflarda kutunun kendisi görüntünün render genişliğine küçülüyor
+   (eskiden sabit max-width:1100px her zaman dolduruluyordu, dar fotoğrafın
+   iki yanında gereksiz siyah boşluk kalıyordu). Letterbox rengi #171717
+   (--zemin, madde 3) — saf siyah değil. */
+.detail-hero {
+  margin: 16px auto 0;
+  max-width: 1100px;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--zemin);
+}
+.detail-hero img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.detail-hero .img-ph { height: 300px; width: 100%; }
+@media (max-width: 1023px) {
+  .detail-hero { margin-top: 12px; max-width: 100%; }
+}
+
+/* Başlık bandı (madde 4, 2026-12-10 2. tur) — tek sütun, SADECE 3 satır:
+   kategori+şehir tek satır (.detail-meta, nokta ile ayrılmış) / proje adı
+   (h1) / alt satır (.detail-subtitle). Eskiden kategori ve şehir (.detail-city)
+   ayrı satırlardı (4 satır) — birleştirilip bandın toplam yüksekliği azaltıldı,
+   kapağa (detail-hero) daha fazla dikey alan kalsın diye. Eski 12 kolonlu grid
+   (info-main/info-side, Konum-Yıl-Kapsam için) ve .detail-rule ayırıcısı zaten
+   kaldırılmıştı. */
+.detail-info {
+  /* madde 10 — 64px'ten düşürüldü, proje adı + kapak aynı ekranda sığsın. */
+  margin-top: 28px;
+  max-width: 720px;
+}
+/* madde 8 — "Konsept Proje" etiketi (3D render projeler: Moskova Malikânesi,
+   Sarıyer Dairesi, Bursa Bademli). Kart önizlemelerinde isim altında,
+   proje detayında alt satır (.detail-subtitle) ile aynı hizada görünür. */
+.concept-tag {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: var(--gumus);
+  letter-spacing: 0.04em;
+}
+.detail-info .concept-tag { margin-top: 10px; font-size: 14px; }
+/* .detail-meta: kategori+şehir — "KONUT · İSTANBUL" (uppercase/letter-spacing
+   zaten .small-label'dan geliyor, metin içeriği JS'den Konut/İstanbul olarak
+   geliyor). Şehir verisi olmayan projelerde main.js [data-f-city]'i boş
+   bırakıyor — ayırıcı (.detail-meta-sep) da :has() ile otomatik gizleniyor,
+   sonunda yalnız kategori kalır, asılı " · " görünmez. */
+.detail-meta { display: block; }
+.detail-meta:has([data-f-city]:empty) .detail-meta-sep { display: none; }
+.detail-info h1 { margin-top: 12px; }
+.detail-subtitle {
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--yazi);
+}
+/* main.js data-f-subtitle boşsa (henüz veri yok) satırı hiç yazmıyor — DOM'da
+   boş kalan <p> taşımasın diye margin de sıfırlanıyor. */
+.detail-subtitle:empty { margin: 0; display: none; }
+
+@media (max-width: 1023px) {
+  .detail-info { margin-top: 28px; }
+  .detail-info h1 { margin-top: 10px; }
+  .detail-subtitle { margin-top: 12px; font-size: 16px; }
+}
+
+.detail-gallery, .detail-design-process, .detail-process {
+  margin-top: var(--section-gap);
+}
+@media (max-width: 1023px) { .detail-gallery, .detail-design-process, .detail-process { margin-top: var(--section-gap); } }
+
+/* Foto Paketi 1 (2026-12-11) — "Tasarım Süreci" alt başlıkları (ör. Özel
+   Konut Sitesi: Spa Katı / Gym Katı). Her grup kendi .gallery-grid'ine sahip;
+   grid'in kendi margin-top'u (--heading-gap) başlıkla ızgara arasını veriyor.
+   Boyut/font: sitenin mevcut h3 kuralı (24px / mobil 20px), yeni ölçü yok. */
+.design-group-title {
+  margin-top: var(--section-gap);
+}
+.design-process-wrap > .design-group-title:first-child { margin-top: var(--heading-gap); }
+
+/* ==========================================================================
+   PROJE DETAY GALERİSİ (2026-12-08 müşteri revizyonu, madde 6) — eski 2
+   sütunlu display:contents çözümü (commit 7a352ea) GEÇERSİZ, üzerine
+   yazıldı. Yeni düzen: bilgisayarda yan yana 3 fotoğraf, tablette 2,
+   telefonda 1 — flexbox + wrap kullanılıyor (grid değil) çünkü
+   justify-content:center, satırın son tek fotoğrafını otomatik ortalıyor
+   (grid'de bu "yetim son öğe" merkezleme hilesi kırılgan). Çerçeve: madde 4
+   ile aynı tek stil (2px gümüş gradyan + 6px siyah boşluk, border-image).
+
+   DİKKAT — gerçek tarayıcıda (CDP) doğrulanmış bir Chromium tuhaflığı:
+   `aspect-ratio` doğrudan BÜYÜK boyutlu (gerçek fotoğraf) bir <img>'e,
+   flex-basis:<yüzde> ile birlikte uygulanırsa, tarayıcı flex-basis'i yok
+   sayıp img'i container'ın TAMAMINI kaplayacak şekilde büyütüyor (3'erli
+   satır yerine her fotoğraf kendi satırına düşüyor). Bu <div> (replaced
+   olmayan eleman) için OLMUYOR — sadece <img>'de. Çözüm: aspect-ratio/
+   flex-basis'i img'e değil, onu saran .gallery-photo <div>'ine uygula;
+   img içeride sadece width/height:100% ile dolduruyor. main.js ve
+   cocuk-odalari.html artık eski .gallery-row/.gr-stack/.gr-portrait yön
+   gruplamasını ÜRETMİYOR — her fotoğraf düz bir .gallery-photo olarak
+   ekleniyor (yön tespiti bu basit ızgarada zaten gereksizdi). */
+/* madde 2 (2026-12-10 müşteri revizyonu) — eski flex/3-sütun düzeni
+   TAMAMEN KALDIRILDI. Site genelindeki diğer tüm kart ızgaralarıyla
+   (.project-grid/.product-grid) BİREBİR aynı kural: masaüstü 4 / tablet 3 /
+   telefon 2 sütun, aynı --photo-gap, container'ın tam genişliği (madde 3
+   hizalamasıyla tutarlı — sabit max-width/margin:auto YOK). aspect-ratio
+   artık img'e değil .gallery-photo <div>'ine uygulanıyor (yukarıdaki
+   Chromium flex-basis tuhaflığı grid'de geçerli değil, ama aynı güvenli
+   kalıp korundu). */
+.gallery-grid {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+.gallery-photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+.gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.process-grid {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1023px) {
+  .process-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+
+.before-after {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.before-after figure { margin: 0; }
+.before-after figcaption {
+  margin-bottom: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acikgri);
+}
+@media (max-width: 1023px) {
+  .before-after { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.detail-cta {
+  margin-top: var(--section-gap);
+  display: flex;
+  justify-content: center;
+}
+.btn-outline-dark {
+  width: 280px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gumus);
+  background: transparent;
+  color: var(--beyaz);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.btn-outline-dark:hover { background: var(--beyaz); color: var(--zemin); }
+
+@media (max-width: 1023px) {
+  .detail-cta { margin-top: 56px; }
+  .btn-outline-dark { width: 100%; height: 52px; font-size: 15px; }
+}
+
+.detail-related { margin-top: var(--section-gap); }
+@media (max-width: 1023px) {
+  .detail-related { margin-top: var(--section-gap); }
+  .detail-related .project-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    scrollbar-width: none;
+  }
+  .detail-related .project-grid::-webkit-scrollbar { display: none; }
+  .detail-related .project-card { flex: none; width: 75%; }
+}
+
+/* fullscreen lightbox (madde 9, 2026-12-08) — zemin artık yarı saydam siyah
+   (eskiden opak --zemin, altındaki sayfa hiç görünmüyordu). Fotoğraf: en
+   fazla ekran genişliğinin %90'ı / yüksekliğinin %85'i, oran bozulmadan. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 40px;
+}
+.lightbox.is-open { display: flex; }
+.lightbox img, .lightbox .img-ph {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute; top: 24px; right: 24px;
+  width: 44px; height: 44px;
+  color: var(--yazi);
+  font-size: 28px;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px;
+  color: var(--yazi);
+  font-size: 28px;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+@media (max-width: 1023px) {
+  .lightbox { padding: 16px; }
+  .lightbox-close { top: 12px; right: 12px; }
+}
+
+/* ==========================================================================
+   KOLEKSİYON
+   ========================================================================== */
+.collection-grid {
+  margin-top: var(--title-gap);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--photo-gap);
+}
+.collection-grid .collection-card:nth-child(1),
+.collection-grid .collection-card:nth-child(2) {
+  grid-column: span 1;
+}
+@media (min-width: 1024px) {
+  .collection-grid { grid-template-columns: repeat(6, 1fr); }
+  .collection-grid .collection-card { grid-column: span 2; }
+  .collection-grid .collection-card:nth-child(1) { grid-column: 2 / span 2; }
+  .collection-grid .collection-card:nth-child(2) { grid-column: 4 / span 2; }
+}
+.collection-card .img-ph { aspect-ratio: 4/5; }
+.collection-card h3 { margin-top: var(--heading-gap); text-align: center; font-size: 20px; }
+@media (max-width: 1023px) { .collection-card h3 { font-size: 18px; } }
+
+@media (max-width: 1023px) {
+  .collection-grid { grid-template-columns: 1fr; margin-top: var(--title-gap); }
+}
+
+/* ==========================================================================
+   KOLEKSİYON — kategori sayfası iki bölümlü şablon (madde 16, 2026-12-08)
+   a) "Uygulamalarımızdan": mekânda çekilmiş fotoğraflar, koyu zeminde,
+      madde 4/6 çerçeve+galeri stiliyle (.gallery-grid yeniden kullanılıyor).
+      NOT: hangi projedeki hangi fotoğrafın bu koleksiyon kategorisine ait
+      ürünü içerdiği doğrulanmış veri DEĞİL — sahte eşleştirme yapılmadı,
+      bölüm şimdilik placeholder (img-ph) ile boş bırakıldı.
+   b) "Koleksiyon": açık gri (#EDEBE8) zeminli KARE (1:1) ürün kartları,
+      hepsi aynı boyut, object-fit:contain (ürün kırpılmaz). Kart altındaki
+      "[Ürün adı]" / "Bilgi al" kaldırıldı (main.js initProductGrid artık
+      bunları basmıyor) — sayfanın en altında TEK "Showroom'da İnceleyin"
+      CTA'sı var (.collection-cta). ========================================= */
+/* madde 4 (2026-12-10) — bu, "açıklama (.product-intro) -> bölüm başlığı
+   (Uygulamalarımızdan h2)" geçişi: --desc-gap (56px), --title-gap (16px)
+   DEĞİL. */
+.collection-app-section { margin-top: var(--desc-gap); }
+.collection-app-section .gallery-photo img { background: var(--frame-fill); }
+.gallery-photo .img-ph { height: 100%; }
+
+/* madde 4 — "başlık (h1) -> açıklama" geçişi: --title-gap (16px). */
+.product-intro { margin-top: var(--title-gap); }
+
+.collection-koleksiyon-section { margin-top: var(--section-gap); }
+
+.product-grid {
+  /* madde 2/3 (2026-12-10) — sabit 1100px/margin:auto kaldırıldı (diğer tüm
+     ızgaralarla aynı sebep: container padding ile sol/sağ hizayı koru). */
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.product-photo {
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.product-card:hover .product-photo { filter: brightness(1.12); transform: scale(1.03); }
+.product-photo-inner {
+  width: 100%;
+  height: 100%;
+  background: #EDEBE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.product-photo-inner img { width: 100%; height: 100%; object-fit: contain; }
+
+/* madde 7 (Foto Paketi 2 — Aydınlatma, 2026-12-12) — tek CTA yerine iki buton
+   ("Showroom'da İnceleyin" + "Katalog Talep Edin"), yan yana + aralarında
+   boşluk. Mobilde (.btn-outline-dark zaten width:100% alıyor) alt alta. */
+.collection-cta { margin-top: var(--section-gap); display: flex; justify-content: center; gap: 24px; }
+@media (max-width: 1023px) {
+  .collection-cta { flex-direction: column; gap: 12px; }
+}
+
+/* ==========================================================================
+   KOLEKSİYON — İlham şeridi (koleksiyon/index.html, Foto Paketi 2, 2026-12-12)
+   Kategori kartlarının üstünde yatay kayan 10 görsellik şerit. Harici
+   kütüphane yok — overflow-x:auto + scroll-snap, touch scroll native. */
+.inspiration-section { margin-top: var(--title-gap); }
+.inspiration-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  margin: 0 0 var(--heading-gap);
+}
+.inspiration-strip {
+  display: flex;
+  gap: var(--photo-gap);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.inspiration-strip::-webkit-scrollbar { display: none; }
+.inspiration-item {
+  flex: 0 0 auto;
+  width: 260px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--zemin);
+}
+.inspiration-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.inspiration-item:hover img { transform: scale(1.04); }
+@media (max-width: 1023px) {
+  .inspiration-item { width: 200px; }
+}
+
+/* ==========================================================================
+   AYDINLATMA — filtrelenebilir / sayfalanabilir ızgara (Foto Paketi 2,
+   2026-12-12 müşteri talimatı, OKU_BENI.txt). Ürün kartları .product-card/
+   .product-photo/.product-photo-inner ile AYNI görünümü kullanıyor (JS'den
+   class adı aynen veriliyor); burada sadece filtre düğmeleri, ızgara sütun
+   kuralı, "Mekânda" kartı (2 sütun, koyu zemin) ve "Daha fazla göster"
+   butonu için yeni stiller var. */
+.aydinlatma-filters {
+  margin-top: var(--heading-gap);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.aydinlatma-filters button {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid transparent;
+}
+.aydinlatma-filters button.is-active { color: var(--beyaz); border-color: var(--gumus); }
+@media (max-width: 1023px) {
+  .aydinlatma-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+  }
+  .aydinlatma-filters::-webkit-scrollbar { display: none; }
+  .aydinlatma-filters button { font-size: 15px; white-space: nowrap; }
+}
+
+.aydinlatma-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .aydinlatma-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .aydinlatma-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* .aydinlatma-hero (eski dikey/tam-genişlik kapak) 2026-12-13 müşteri
+   revizyonu (madde 2) ile kaldırıldı — yerine ORTAK .collection-hero-split
+   deseni geldi (bkz. aşağıdaki "KOLEKSİYON — split-hero kapak" bloğu). */
+
+/* "Mekânda" kartı — tedarikçi/marka fotoğrafı da olabileceği için başlık/
+   etiket yok (OKU_BENI madde 6/ÖNEMLİ). 2 sütun genişliği; mobilde 2-sütunlu
+   ızgarada zaten tam satırı dolduruyor (ek media query gerekmedi). */
+.aydinlatma-mekanda-card {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #171717;
+}
+.aydinlatma-mekanda-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.aydinlatma-mekanda-card:hover img { transform: scale(1.03); }
+
+.aydinlatma-more-wrap {
+  margin-top: var(--section-gap);
+  display: flex;
+  justify-content: center;
+}
+.aydinlatma-more-wrap[hidden] { display: none; }
+
+/* ==========================================================================
+   KOLEKSİYON — Aksesuar (Foto Paketi 3, 2026-12-12)
+   Aydınlatma sayfasıyla birebir aynı mimari (.aydinlatma-* sınıflarının
+   kopyası, isim değişti) — tek fark: ızgaranın altında ayrı bir
+   "Showroom'umuzdan" bölümü var (kendi ızgarası + kendi "Daha fazla göster"i,
+   OKU_BENI madde 4). ========================================================= */
+.aksesuar-filters {
+  margin-top: var(--heading-gap);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.aksesuar-filters button {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid transparent;
+}
+.aksesuar-filters button.is-active { color: var(--beyaz); border-color: var(--gumus); }
+@media (max-width: 1023px) {
+  .aksesuar-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+  }
+  .aksesuar-filters::-webkit-scrollbar { display: none; }
+  .aksesuar-filters button { font-size: 15px; white-space: nowrap; }
+}
+
+.aksesuar-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .aksesuar-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .aksesuar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* .aksesuar-hero (eski dikey/tam-genişlik kapak) 2026-12-13 müşteri
+   revizyonu (madde 2) ile kaldırıldı — yerine ORTAK .collection-hero-split
+   deseni geldi (bkz. "KOLEKSİYON — split-hero kapak" bloğu). */
+
+/* "Mekânda" kartı — ürün gruplarının HİÇBİRİNE ait değil, sadece "Tümü"
+   filtresinde görünür (OKU_BENI). 2 sütun genişliği, koyu zemin. */
+.aksesuar-mekanda-card {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #171717;
+}
+.aksesuar-mekanda-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.aksesuar-mekanda-card:hover img { transform: scale(1.03); }
+
+.aksesuar-more-wrap {
+  margin-top: var(--section-gap);
+  display: flex;
+  justify-content: center;
+}
+.aksesuar-more-wrap[hidden] { display: none; }
+
+/* "Showroom'umuzdan" bölümü — ana ızgaranın (filtre + ürün + mekânda)
+   ALTINDA, filtre düğmelerinden etkilenmeyen ayrı bir bölüm (OKU_BENI
+   madde 4). 58 fotoğrafın 54'ü dikey (telefon çekimi) — müşteri geri
+   bildirimiyle (2026-12-12) kart oranı 2/3'e, zemin #171717'ye (sayfanın
+   kendi koyu rengi, .aydinlatma-mekanda-card'daki ile aynı değer)
+   çevrildi ki dikey fotoğraflar kartı olabildiğince doldursun, gri kutu
+   görünmesin. object-fit:contain KALDI — hiçbir fotoğraf kırpılmıyor. */
+.aksesuar-showroom-section { margin-top: var(--section-gap); }
+.aksesuar-showroom-grid {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .aksesuar-showroom-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .aksesuar-showroom-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.aksesuar-showroom-card {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #171717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aksesuar-showroom-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.aksesuar-showroom-more-wrap {
+  margin-top: var(--section-gap);
+  display: flex;
+  justify-content: center;
+}
+.aksesuar-showroom-more-wrap[hidden] { display: none; }
+
+/* ==========================================================================
+   PROJELER — Yat & Marin (Corniche Mare) katalog sayfası (Foto Paketi 6,
+   2026-12-14; "Tümü" bölümlere ayrıldı — 2. tur müşteri talimatı, Foto Paketi
+   7 ile birlikte, 2026-12-14). Aydınlatma/Aksesuar ile AYNI .product-card/
+   .product-photo görünümü paylaşılıyor. "Tümü" ve her filtre artık bir veya
+   dört .yat-marin-section gösteriyor (başlık+metin+ızgara, bazılarında ara
+   başlık) — tek düz ızgara değil. ========================================= */
+.yat-marin-filters {
+  margin-top: var(--heading-gap);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.yat-marin-filters button {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid transparent;
+}
+.yat-marin-filters button.is-active { color: var(--beyaz); border-color: var(--gumus); }
+@media (max-width: 1023px) {
+  .yat-marin-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+  }
+  .yat-marin-filters::-webkit-scrollbar { display: none; }
+  .yat-marin-filters button { font-size: 15px; white-space: nowrap; }
+}
+
+/* Her bölüm (Yat İç Mekânı / Nevresim & Havlu / Sofra / Aksesuar) kendi
+   başlığı+tanıtım metniyle geliyor (main.js initYatMarinGrid doldurur).
+   İkinci ve sonraki bölümler arasında --section-gap, ilkinde (filtrelerin
+   hemen altında) --heading-gap yeterli. */
+.yat-marin-section { margin-top: var(--heading-gap); }
+.yat-marin-section + .yat-marin-section { margin-top: var(--section-gap); }
+.yat-marin-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+.yat-marin-section p { max-width: 720px; }
+
+.yat-marin-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 1024px) {
+  /* madde 2 (2026-12-15 müşteri revizyonu) — %100 masaüstü ekranda kartlar
+     çok büyük duruyordu, 4 yerine 5 sütun. */
+  .yat-marin-grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .yat-marin-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .yat-marin-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Yat İç Mekânı — görseller en başta ve "büyük". Tablet/mobil değişmedi
+   (2026-12-15 talimatı: sadece masaüstü). Masaüstü 2 → 3 sütun; görseller
+   yatay çekildiğinde kare çerçevede üstte/altta boşluk kalıyordu, bu yüzden
+   bu bölüme özel 4:3 oran + object-fit:cover (bkz. .yat-marin-grid-large
+   .product-photo-inner img) — çerçeve tam doluyor, şerit kalmıyor. */
+.yat-marin-grid-large { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 1024px) {
+  .yat-marin-grid-large { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .yat-marin-grid-large { grid-template-columns: repeat(1, 1fr); }
+}
+.yat-marin-grid-large .product-photo-inner img { object-fit: cover; }
+/* Ara başlıklar (liste.csv etiketTr/etiketEn'e göre gruplama, bazı grup
+   adları müşteri talimatıyla çoğul — main.js SUBGROUP_LABEL_OVERRIDE) —
+   ızgaranın tam genişliğinde, .small-label ile aynı küçük/büyük harf
+   düzeni ama ayırt edilsin diye --beyaz renginde. */
+.yat-marin-subheading {
+  grid-column: 1 / -1;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--beyaz);
+}
+
+/* ==========================================================================
+   MARKALAR — Çalıştığımız Markalar sayfası (Foto Paketi 7, 2026-12-14
+   müşteri talimatı, OKU_BENI.txt). Kartlar .product-photo/.product-photo-
+   inner'ı (4:5, ratio-4-5) yeniden kullanıyor — tek fark kart altında marka
+   adı (h3, başlık fontu) + küçük gri satır var. Lightbox/filtre YOK (OKU_BENI
+   bunu istemedi). Intro Lighting'in görseli yok — koyu zeminli, ortasında
+   sadece adı yazan ayrı bir kart türü (.brand-card-noimage). */
+.markalar-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 1024px) {
+  /* madde 3 (2026-12-15 müşteri revizyonu) — masaüstünde 4 yerine 6 sütun,
+     11 marka 6+5 iki sıraya oturuyor. Tablet/mobil değişmedi. */
+  .markalar-grid { grid-template-columns: repeat(6, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .markalar-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .markalar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Kartlar küçülünce çerçeve zemini (#EDEBE8) üstte/altta ince çizgi olarak
+   görünüyordu (object-fit:contain + görsel tam 4:5 olmayınca) — cover ile
+   çerçeve tam doluyor, zemin hiç görünmüyor. */
+.markalar-grid .product-photo-inner img { object-fit: cover; }
+.brand-card-title { margin-top: 16px; font-size: 18px; overflow-wrap: break-word; }
+.brand-card-line { margin-top: 4px; font-size: 13px; color: var(--acikgri); }
+@media (max-width: 1023px) {
+  .brand-card-title { margin-top: 12px; font-size: 18px; }
+}
+.brand-card-noimage-inner {
+  background: var(--frame-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+.brand-card-noimage-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--beyaz);
+}
+
+/* ==========================================================================
+   KOLEKSİYON — split-hero kapak (ORTAK desen, Tekstil/Aydınlatma/Aksesuar).
+   İlk olarak Tekstil için kuruldu (Foto Paketi 4, 2026-12-12, müşterinin
+   OKU_BENI'nin "ortadan kırp" talimatının YERİNE geçen ek talimatı);
+   2026-12-13 müşteri revizyonu (madde 2) ile Aydınlatma ve Aksesuar da
+   aynı sınıfı kullanacak şekilde buraya taşındı (.tekstil-hero-* ortak
+   .collection-hero-* adına yeniden adlandırıldı) — üç sayfa da artık
+   birebir aynı CSS'i paylaşıyor, tekrar yok.
+
+   Masaüstünde SOL=başlık+giriş metni, SAĞ=kapak fotoğrafı. KIRPMA YOK,
+   object-fit:contain. DOM sırası metin->foto (mobilde doğal akış);
+   masaüstünde grid-column ile yan yana (sıra DOM'dan değil CSS'ten geliyor).
+   Fotoğrafın sayfa açılır açılmaz TAMAMEN (üst+alt kenar) görünmesi, dikey
+   scroll gerektirmemesi için: üst kenar her zaman diğer sayfalardaki
+   .page-head ile aynı çizgide (margin-top: header-h+40px), alt kenar en az
+   ~40px viewport içinde kalacak şekilde max-height hesaplanıyor:
+   100vh - header-h - 40px (üst boşluk) - 40px (alt nefes payı)
+   = 100vh - header-h - 80px. .collection-hero-photo align-items:flex-start
+   ile fotoğrafı üst kenara SABİTLİYOR (center/stretch olsaydı üst kenar
+   kaymış olabilirdi, formülün varsayımı bozulurdu). 1440x900 / 1920x1080 /
+   1366x768'de CDP ile doğrulandı (bkz. rapor, her üç sayfa için). Mobilde
+   (<1024px) bu kısıt kaldırılıyor — sayfa doğal şekilde kayıyor (müşteri:
+   "telefonda alt alta olabilir"). ========================================= */
+.collection-hero-split {
+  margin-top: calc(var(--header-h) + 40px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  align-items: start;
+}
+.collection-hero-text { grid-column: 1; grid-row: 1; }
+.collection-hero-photo {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.collection-hero-photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 80px);
+  object-fit: contain;
+}
+@media (max-width: 1023px) {
+  .collection-hero-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .collection-hero-text { grid-column: 1; grid-row: 1; }
+  .collection-hero-photo {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .collection-hero-photo img { max-height: none; }
+}
+
+/* Koleksiyon kartları ızgarası — 7 kart, liste.csv sırası. Kartlar katalog
+   boyutu (550-700px) — BÜYÜTME YAPILMIYOR: .aksesuar-showroom-card img ile
+   AYNI mantık (max-width/max-height:100%, width/height:auto, object-fit:
+   contain) — kutu kırpmıyor AMA görseli de hiçbir zaman kendi boyutunun
+   üstüne çekmiyor. Kart adı görsel ALTINDA — sitenin genel "görsel altına
+   yazı yok" kuralının BİLİNÇLİ istisnası (OKU_BENI açık talimat verdi). */
+.tekstil-collection-section { margin-top: var(--section-gap); }
+.tekstil-grid {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--photo-gap);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tekstil-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .tekstil-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.tekstil-card { cursor: pointer; }
+.tekstil-card-photo {
+  aspect-ratio: 4 / 5;
+  box-sizing: border-box;
+  border: var(--frame-border) solid var(--gumus);
+  padding: var(--frame-gap);
+  background: var(--frame-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.tekstil-card:hover .tekstil-card-photo { filter: brightness(1.12); transform: scale(1.03); }
+.tekstil-card-photo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.tekstil-card-name {
+  margin-top: 10px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--yazi);
+  text-align: center;
+}
+
+/* Mobilya "Koleksiyondan" ızgarası (Foto Paketi 5, 2026-12-13; 2026-12-14
+   müşteri revizyonu madde 1) — görseller yatay (~16:9), ilk sürümdeki dikey
+   4:5 kutu üstte/altta büyük gri boşluk bırakıyordu. Artık Uygulamalarımızdan
+   galerisiyle (.gallery-grid/.gallery-photo) BİREBİR AYNI desen — çerçeve
+   stili dahil — kullanılıyor, tek fark sütun sayısı (3/2/1, görseller kare
+   olmadığı için 4 yerine 3) ve kutu oranı (16:9). main.js
+   (initMobilyaKoleksiyonGrid) kartları .gallery-photo olarak üretiyor. */
+.mobilya-koleksiyon-grid.gallery-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mobilya-koleksiyon-grid .gallery-photo { aspect-ratio: 16 / 9; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobilya-koleksiyon-grid.gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .mobilya-koleksiyon-grid.gallery-grid { grid-template-columns: 1fr; }
+}
+
+/* Lightbox "Kumaş detayları / Fabric details" alt başlığı — sadece Tekstil
+   sayfasında kullanılıyor (initTekstilGrid show() dolduruyor), diğer
+   sayfalarda bu eleman DOM'da yok, etkilenmiyorlar. .lightbox'a
+   flex-direction:column eklendi ki img + caption dikey sıralansın (önceki
+   tek-çocuklu (img) sayfalarda row/column farkı görsel olarak etkisizdi,
+   zaten tek eleman ortalanıyordu — bu değişiklik onları bozmuyor). */
+.lightbox { flex-direction: column; }
+.lightbox-caption {
+  margin: 16px 0 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--yazi);
+  text-align: center;
+}
+
+/* ==========================================================================
+   HAKKIMIZDA
+   ========================================================================== */
+.about-grid {
+  /* madde 11 (2026-12-10 müşteri revizyonu) — başlık (h1 "Hakkımızda") ile
+     metin arasındaki boşluk section-gap (80/56px) yerine madde 4'teki
+     title-gap (16px) kuralına uyuyor artık. */
+  margin-top: var(--title-gap);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--grid-gap);
+  /* madde 5 (2026-12-16, masaüstü revizyonu) — align-items:start + sabit
+     4:5 kutu, dar (düşük CSS px) laptop ekranlarında (örn. 100% zoomda
+     1280x650 görünür alan) fotoğrafı metin bloğundan uzun bırakıp ekranın
+     altına taşırıyordu (%75 zoomda viewport CSS px olarak büyüdüğü için
+     fark edilmiyordu). stretch ile fotoğraf sütunu artık metin sütunuyla
+     aynı yükseklikte bitiyor, object-fit:cover kırpmayı üstleniyor. */
+  align-items: stretch;
+}
+.about-grid .img-ph { aspect-ratio: 4/5; }
+/* Gerçek showroom fotoğrafı (2026-11-19) — .img-ph placeholder'ın yerini aldı.
+   madde 5 (2026-12-16) — sabit aspect-ratio kaldırıldı (yukarıdaki stretch
+   notu), yerine ekran yüksekliğini hiç aşmasın diye bir tavan konuldu. */
+.about-photo { overflow: hidden; max-height: calc(100vh - 290px); margin-top: 24px; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) {
+  .about-grid { grid-template-columns: 1fr; margin-top: var(--title-gap); }
+  .about-grid .img-ph,
+  .about-photo { order: -1; margin-bottom: 24px; aspect-ratio: 4/5; max-height: none; }
+}
+
+/* Basında Biz (Hakkımızda alt bölümü) */
+.press-section { margin-top: var(--section-gap); }
+
+/* ==========================================================================
+   DÜNYA HARİTASI (madde 4, 2026-11-19; gerçek gümüş + kırmızı nokta
+   revizyonu 2026-12-15) — harita: Al MacDonald "Simple World Map"
+   (düzenleyen Fritz Lekschas), CC BY-SA 3.0, ISO 3166-1 id'li path/g.
+   Okyanus/zemin #141414, ortak ülkeler #2C2C2B + ince #141414 kontur;
+   bizim ülkelerimiz (.wm-active) tek bir gümüş levhadan kesilmiş gibi
+   görünsün diye haritanın tamamına yayılan çapraz metal gradient
+   (url(#wm-silver), tanımı index.html <defs> içinde) kullanıyor — hover/
+   seçili halde daha parlak ikinci gradiente (url(#wm-silver-bright))
+   geçiyor. Eski gri "teardrop" iğneler tamamen kaldırıldı; yerine (a)
+   birkaç saniyede bir gümüş ülkelerin üstünden geçen ince ışık bandı
+   (initWorldMap() JS'den <use>+<animate> ile kuruluyor, prefers-reduced-
+   motion'da <animate> hiç eklenmiyor) ve (b) sadece şehrini bildiğimiz 8
+   nokta için kırmızı "nefes alan" konum noktaları geldi. ========== */
+.world-map-layout {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: var(--grid-gap);
+  align-items: start;
+}
+.world-map-wrap {
+  background: #141414;
+  border: 10px solid #141414;
+  box-sizing: border-box;
+  position: relative;
+}
+.wm-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.wm-svg path, .wm-svg g { fill: #2C2C2B; stroke: rgba(217, 217, 215, .22); stroke-width: 0.45; }
+
+.wm-svg .wm-active {
+  fill: url(#wm-silver);
+  stroke: rgba(255, 255, 255, .35);
+  stroke-width: 0.5;
+  cursor: pointer;
+  transition: fill 250ms ease, transform 250ms ease, filter 250ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wm-svg .wm-active:hover,
+.wm-svg .wm-active.is-selected {
+  fill: url(#wm-silver-bright);
+  transform: translateY(-4px);
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, .6)) drop-shadow(0 7px 10px rgba(0, 0, 0, .55));
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-svg .wm-active:hover,
+  .wm-svg .wm-active.is-selected {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Hover/seçili ülke adı — tek, paylaşılan <text>, initWorldMap()
+   (positionHoverLabel) konumunu her seferinde getBBox() ile yeniden
+   hesaplıyor. font-size CSS px (inline SVG'de viewBox ölçeğinden
+   etkilenmiyor) — ekranda her zaman ~15px okunuyor.
+   madde 1 (2026-12-16 müşteri revizyonu, 3. tur) — beyaz yazı artık
+   doğrudan gümüşün üstünde değil, koyu zeminli küçük bir rozet/etiket
+   içinde (küçük ülkelerde — ör. Türkiye — bile net okunsun diye); rozet
+   arka planı .wm-hover-label-bg, boyutu/konumu positionHoverLabel()
+   içinde metnin getBBox()'ına göre JS'den hesaplanıyor. */
+.wm-hover-label-bg {
+  fill: rgba(10, 10, 10, .88);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.wm-hover-label-bg.is-visible { opacity: 1; }
+.wm-hover-label {
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  fill: #fff;
+  text-anchor: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.wm-hover-label.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .wm-hover-label, .wm-hover-label-bg { transition: none; }
+}
+
+/* Kırmızı "nefes alan" konum noktaları (madde 3, 2026-12-15) — sadece
+   şehrini bildiğimiz 8 yer. İstanbul (.wm-dot-home) merkez ofis, biraz
+   daha büyük (bkz. index.html r değerleri). Hover'daki ülkeyle birlikte
+   kalksın diye initWorldMap() (liftCountry) .is-lifted class'ı ekliyor. */
+.wm-dot { transform-box: fill-box; transform-origin: center; transition: transform 250ms ease; }
+/* madde 1 (2026-12-16, masaüstü revizyonu) — .is-lifted (hover'da sabit kalkık)
+   ile .wm-pulse (fişek varışında kısa bir kez "vuran" nabız) AYNI transform'u
+   paylaşıyor ama BİLEREK ayrı class — fişek bitince sadece wm-pulse kaldırılıyor,
+   hover hâlâ sürüyorsa is-lifted'ı (dolayısıyla kalkıklığı) bozmuyor. */
+.wm-dot.is-lifted, .wm-dot.wm-pulse { transform: translateY(-4px); }
+.wm-dot-hit { fill: transparent; }
+/* madde 1 (2026-12-16, 3. tur) — "nefes alma" fark edilmiyordu, nokta ve
+   nefes genliği büyütüldü, renk biraz daha canlı kırmızıya çekildi. */
+.wm-dot-core { fill: #FF4433; }
+.wm-dot-halo {
+  fill: none;
+  stroke: #FF4433;
+  stroke-width: 1.8;
+  opacity: .7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wm-dot-breathe 2.2s ease-in-out infinite;
+}
+@keyframes wm-dot-breathe {
+  0%, 100% { transform: scale(1); opacity: .7; }
+  50% { transform: scale(2.2); opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-dot.is-lifted, .wm-dot.wm-pulse { transform: none; }
+  .wm-dot-halo { animation: none; opacity: .75; transform: none; }
+}
+
+/* madde 1 (2026-12-16, masaüstü revizyonu) — açılış animasyonu: İstanbul'dan
+   her aktif ülkeye uçan ince ışık yayları + uçtaki parlak nokta. Yay main.js
+   (getOrCreateArc/flyArc) tarafından <path> olarak oluşturulup stroke-
+   dasharray/dashoffset ile "çizilerek" beliriyor; uçtaki nokta aynı path
+   üzerinde <animateMotion> ile ilerliyor. Açılıştan sonra (ve her "fişek"ten
+   sonra) yay kalıcı silinmiyor — tekrar kullanılmak üzere DOM'da kalıyor,
+   sadece .is-settled ile neredeyse görünmez opaklığa (.06) soluyor; bir
+   ülkeye tekrar gelince/seçilince/sırası idle döngüde gelince aynı path
+   .is-settled'dan çıkarılıp yeniden "ateşleniyor". prefers-reduced-motion'da
+   main.js tüm yayları DOĞRUDAN .is-settled (soluk) + geçişsiz oluşturuyor —
+   hiç çizilme/fişek animasyonu oynamıyor, sabit ve soluk kalıyor. */
+/* madde 1a (2026-12-16, masaüstü revizyonu) — ".wm-svg path, .wm-svg g"
+   (yukarıda) element+class seçici olduğu için (0,1,1) tek-class bir
+   ".wm-arc-path" kuralından (0,1,0) DAHA ÖZGÜL, sırası ne olursa olsun
+   kazanıyordu; yaylar bu yüzden "fill:#2C2C2B" miras alıp ince çizgi yerine
+   dolu mercek gibi görünüyordu. ".wm-svg" ata seçicisi eklenerek (0,2,0)
+   özgüllüğe çıkarıldı, artık kazanıyor. */
+.wm-svg .wm-arc-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, .85);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .7));
+  opacity: 1;
+  transition: opacity 1500ms ease;
+}
+.wm-svg .wm-arc-path.is-settled { opacity: .06; }
+.wm-arc-tip {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9));
+}
+/* fişek varışı — ülke şekli kısa bir kez daha güçlü parlıyor (hover/seçim
+   zaten .wm-active:hover/.is-selected ile parlıyor, bu class üstüne SIRADAN
+   kısa bir "vuruş" ekliyor, idle döngüde hover/seçim olmadan da görünsün). */
+.wm-svg .wm-active.wm-flash {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .95)) drop-shadow(0 7px 10px rgba(0, 0, 0, .55));
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-svg .wm-arc-path { transition: none; }
+}
+
+/* Türkiye yakınlaşma (madde 4, 2026-12-15) — Türkiye'ye tıklayınca dünya
+   haritasının üstüne, aynı çerçeve içinde, Natural Earth 1:50m (kamu malı,
+   atıf gerektirmez) verisinden çıkarılmış DETAYLI bir Türkiye çizimi
+   (gerçek kıyı şeridi, ~560 nokta) açılıyor — dünya haritasındaki kaba
+   Türkiye şekliyle karıştırılmasın diye ayrı bir <svg> (.wm-tr-svg).
+   Aynı gümüş gradient (url(#wm-silver), world-map svg'sinin <defs>'i aynı
+   HTML belgesinde olduğu için buradan da referans verilebiliyor). 5 şehir
+   noktası sabit/her zaman görünür + isim etiketli, initWorldMap()
+   extract script'inin ürettiği koordinatlarla yerleştirildi. */
+.wm-turkey-zoom {
+  position: absolute;
+  inset: 0;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px 24px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(.92);
+  pointer-events: none;
+  transition: opacity 350ms ease, transform 350ms ease;
+  z-index: 2;
+}
+.wm-turkey-zoom.is-open { opacity: 1; transform: scale(1); pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .wm-turkey-zoom { transition: opacity 200ms ease; transform: none; }
+}
+.wm-tr-svg { width: 100%; height: auto; max-height: 100%; }
+.wm-tr-shape { fill: url(#wm-silver); stroke: rgba(255, 255, 255, .35); stroke-width: 1; }
+.wm-tr-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+.wm-tr-back:hover { color: var(--beyaz); }
+.wm-tr-cities a { cursor: pointer; }
+/* font-size BİLEREK CSS'te değil, her <text>'te SVG presentation attribute
+   olarak veriliyor (font-size="22") — CSS px, viewBox ölçeğinden bağımsız
+   SABİT ekran pikseli demek (bkz. .wm-hover-label'da kasıtlı kullanımı);
+   burada ise etiketlerin haritayla (nokta çapı gibi) orantılı büyüyüp
+   küçülmesi isteniyor, o yüzden gerçek SVG kullanıcı birimi gerekiyor. */
+/* madde 1 (2026-12-16 müşteri revizyonu, 3. tur) — bu etiketler gümüşün
+   ÜSTÜNDE DOĞRUDAN duruyor (dünya haritasındaki koyu-rozetli etiketin
+   aksine), bu yüzden kural tersine döndü: artık koyu (#111) yazı + hafif
+   AÇIK hale (önceki beyaz yazı + koyu kontur yerine). */
+.wm-tr-label {
+  font-family: 'Jost', sans-serif;
+  fill: #111;
+  /* madde 2a (2026-12-16, masaüstü revizyonu) — tek ince gölge koyu zeminde
+     (deniz) yeterince ayırt edilmiyordu; iki katmanlı beyaz hâle (iç ince +
+     dış geniş) metni hem karada hem denizde okunur kılıyor. */
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff);
+}
+.wm-tr-cities a:hover .wm-tr-label { fill: var(--gumus); }
+@media (max-width: 1023px) {
+  .wm-tr-back { font-size: 16px; }
+}
+/* madde 1 (2026-12-16, telefon revizyonu) — Türkiye yakınlaşması telefonda
+   dar kutuya küçük oturuyordu. Masaüstü için düşünülmüş geniş yan boşluklar
+   (24px) dar bir ekranda kutunun önemli bir kısmını yiyordu; burada minimuma
+   indirildi (sadece sol-üst köşedeki "← Dünya" butonuna yer bırakılıyor).
+   Şehir adı font-size'ı burada SABİT bir değere değil — ampirik ölçümle
+   CSS font-size de (r gibi) viewBox ölçeğiyle küçülüyor, yani sabit bir px
+   değeri ekranda telefon genişliğine göre değişen bir boyuta denk geliyor —
+   main.js'teki syncTrMobileLabelSize() tarafından her ekran genişliği için
+   yeniden hesaplanan inline style'a bırakılıyor (r'nin syncTrMobileDotSize
+   ile düzeltilmesiyle birebir aynı teknik). */
+@media (max-width: 767px) {
+  .wm-turkey-zoom { padding: 34px 6px 6px; }
+}
+
+/* madde 2b (2026-12-16, masaüstü revizyonu) — şehir noktasının üstüne
+   gelince/dokununca açılan koyu etiket: proje adı + "Projeyi incele →".
+   main.js (showTrPopup/hideTrPopup) konumu/boyutu getBBox()'a göre ayarlıyor. */
+.wm-tr-popup {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.wm-tr-popup.is-visible { opacity: 1; pointer-events: auto; cursor: pointer; }
+.wm-tr-popup rect { fill: rgba(10, 10, 10, .92); }
+.wm-tr-popup-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  fill: #fff;
+}
+.wm-tr-popup-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  fill: var(--gumus);
+}
+.wm-tr-popup.is-visible:hover .wm-tr-popup-link { fill: var(--beyaz); }
+@media (prefers-reduced-motion: reduce) {
+  .wm-tr-popup { transition: none; }
+}
+
+/* madde 3 (2026-12-16, masaüstü revizyonu) — Türkiye yakınlaşmasında bir
+   şehir noktası hover'lanınca sağ panelde aynı satır (<li data-wm-tr-city>)
+   vurgulanıyor. */
+.wm-info-cities li.is-highlighted { color: var(--beyaz); }
+
+.wm-side { display: flex; flex-direction: column; gap: 24px; }
+.wm-info {
+  min-height: 64px;
+  border-bottom: 1px solid var(--gumus);
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* madde 1 (2026-12-16, 3. tur) — panel artık küçük büyük-harf "eyebrow"
+   (ülke adı veya Türkiye için "TÜRKİYE · MERKEZ OFİSİMİZ") + büyük başlık
+   (~40px, başlık fontu) olarak ikiye ayrıldı. */
+.wm-info-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gumus);
+}
+.wm-info-name { font-family: 'Jost', sans-serif; font-size: 40px; line-height: 1.08; color: var(--beyaz); margin: 0; font-weight: 500; }
+.wm-info-note { font-size: 14px; color: var(--acikgri); }
+.wm-info-note-text { margin: 0; }
+/* madde 1 (2026-12-16, 4. tur) — taslak (Harita_Son_Duzen.png) birebir:
+   Türkiye'nin 5 şehri sağ panelde düz bilgi metni (link değil — gerçek proje
+   linkleri zaten Türkiye yakınlaşmasında tıklanabilir); tek projesi olan
+   ülkelerde (ör. Rusya) iş açıklaması düz metin, "Projeyi incele →" ise
+   ayrı satırda kendi linki (.wm-info-project-link). */
+.wm-info-cities { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.wm-info-cities li { font-size: 13px; color: var(--yazi); }
+.wm-info-project-link { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--yazi); border-bottom: 1px solid var(--gumus); }
+.wm-info-project-link:hover { color: var(--beyaz); }
+.wm-info-zoom-btn {
+  margin-top: 10px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: var(--yazi);
+  border: 1px solid var(--gumus);
+  background: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.wm-info-zoom-btn:hover { color: var(--beyaz); border-color: var(--beyaz); }
+.wm-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; }
+.wm-list-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--acikgri);
+  border-bottom: 1px solid transparent;
+}
+.wm-list-btn:hover { color: var(--yazi); }
+.wm-list-btn.is-selected { color: var(--beyaz); border-color: var(--gumus); }
+.wm-credit { margin-top: 16px; font-size: 11px; color: var(--acikgri); opacity: 0.7; }
+
+/* madde 1 (telefon, 2026-12-16 3. tur) — harita telefonda sadece görsel
+   (dokunma/sürükleme yakalamasın, sayfa kaydırması haritanın üstünden
+   kesintisiz geçsin); ülke seçimi SADECE haritanın altındaki hap/chip
+   satırından yapılıyor, bilgi paneli chip'lerin altında. */
+.wm-chips { display: none; }
+@media (max-width: 767px) {
+  .world-map-layout { grid-template-columns: 1fr; margin-top: 24px; }
+  .world-map-wrap { border-width: 8px; touch-action: pan-y; }
+  .wm-svg, .wm-svg * { pointer-events: none; }
+  .wm-side { gap: 0; }
+  .wm-list { display: none; }
+  .wm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    order: 0;
+    margin-top: 16px;
+  }
+  .wm-info { order: 1; margin-top: 20px; }
+  .wm-chip {
+    width: auto;
+    flex: 0 0 auto;
+    border: 1px solid var(--gumus);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  .wm-chip.is-selected { color: var(--beyaz); border-color: var(--beyaz); background: rgba(255, 255, 255, .06); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .world-map-layout { grid-template-columns: 1fr; margin-top: 24px; }
+  .world-map-wrap { border-width: 8px; }
+  .wm-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Referanslar (madde 5, 2026-11-19) — gerçek 14 maddelik liste, sahte logo/
+   görsel yok. İki sütunlu sade liste, press-card'ların ağırlığına göre daha
+   hafif. Huber Köşkü listenin başında (Emel Hanım talimatı, sıralama = 1.). */
+.references-list {
+  margin-top: var(--heading-gap);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 var(--grid-gap);
+  counter-reset: ref-counter;
+}
+.references-list li {
+  counter-increment: ref-counter;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--kart);
+  font-size: 16px;
+  color: var(--yazi);
+  display: flex;
+  gap: 14px;
+}
+.references-list li::before {
+  content: counter(ref-counter, decimal-leading-zero);
+  color: var(--acikgri);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.references-list li:first-child {
+  color: var(--beyaz);
+  border-bottom: 1px solid var(--gumus);
+}
+@media (max-width: 1023px) {
+  .references-list { grid-template-columns: 1fr; margin-top: 24px; }
+}
+.press-grid {
+  margin-top: var(--section-gap);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+.press-card a { display: block; }
+.press-card .cover-photo {
+  aspect-ratio: 3 / 4;
+  background: var(--zemin);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.press-card .cover-photo img { width: 100%; height: 100%; object-fit: contain; }
+/* Madde 14 — üst kenardaki matbaa renk ayar şeritlerini/kırpma işaretlerini
+   görsel olarak kırpar: cover ile doldurup alta sabitliyoruz, sonra alt
+   kenardan büyütüyoruz (transform-origin: bottom) — üstten ekstra pay
+   kırpılıyor, asıl fotoğraf/başlık içeriğine neredeyse hiç dokunmuyor. */
+.press-card .cover-photo img.press-cover-crop {
+  object-fit: cover;
+  object-position: center bottom;
+  transform: scale(1.07);
+  transform-origin: center bottom;
+}
+/* Referanslar bölümü — gerçek referans/müşteri verisi yok (sahte logo/isim
+   uydurulmadı), halkadaki Art/Textiles/Kids' Rooms placeholder yaklaşımıyla
+   aynı mantık: --cerceve (antrasit) renk blok + açık gri "Yakında" etiketi. */
+.press-card .cover-photo.cover-placeholder {
+  /* İçinde gerçek <img> yok (henüz referans fotoğrafı yok) — çerçeve burada
+     img'e değil doğrudan konteynıre uygulanıyor. */
+  background: var(--kart);
+  box-sizing: border-box;
+  border: 10px solid var(--kart);
+}
+@media (max-width: 1023px) {
+  .press-card .cover-photo.cover-placeholder { border-width: 8px; }
+}
+.press-card .cover-placeholder span {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acikgri);
+}
+.press-card .press-title {
+  margin-top: 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--yazi);
+  border-bottom: 1.5px solid transparent;
+  padding-bottom: 4px;
+  display: inline-block;
+}
+.press-card a:hover .press-title { color: var(--beyaz); border-color: var(--gumus); }
+@media (max-width: 1023px) {
+  .press-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: var(--section-gap); }
+  .press-section { margin-top: var(--section-gap); }
+}
+
+/* Çocuk Odaları sayfası (projeler/cocuk-odalari.html, 2026-11-19) — proje
+   detay şablonuyla aynı .detail-gallery/.gallery-photo sınıflarını statik
+   olarak yeniden kullanıyor (JS yön tespiti yok, 2 bölüm elle düzenlendi). */
+.child-rooms-intro {
+  margin-top: var(--heading-gap);
+  max-width: 640px;
+  /* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+     okunuyordu, var(--yazi) yapıldı. */
+  color: var(--yazi);
+}
+.child-room-section h2 { margin: 0; }
+/* item 8: intro paragrafı ile ilk proje başlığı arasındaki boşluk özellikle
+   yarıya indirildi — .child-room-section normalde .detail-gallery'den
+   section-gap miras alıyor, ama SADECE intro'dan hemen sonraki ilk tekrarı
+   bu kadar büyük durmasın diye bitişik-kardeş seçiciyle eziliyor. */
+.child-rooms-intro + .child-room-section {
+  margin-top: calc(var(--section-gap) / 2);
+}
+
+/* ==========================================================================
+   HİZMETLERİMİZ
+   ========================================================================== */
+.services-list { margin-top: var(--section-gap); }
+.service-row {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: var(--grid-gap);
+  padding: 32px 0;
+  border-bottom: 1px solid var(--gumus);
+}
+.service-row:first-child { padding-top: 0; }
+@media (max-width: 1023px) {
+  .service-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+}
+
+.how-we-work { margin-top: var(--section-gap); }
+.how-steps {
+  margin-top: var(--section-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+.how-steps .step-number {
+  font-family: 'Jost', sans-serif;
+  font-size: 40px;
+  color: var(--beyaz);
+}
+.how-steps h3 { margin-top: 16px; }
+.how-steps p { margin-top: 8px; }
+@media (max-width: 1023px) {
+  .how-steps { grid-template-columns: 1fr; gap: 40px; margin-top: var(--section-gap); }
+  .how-steps .step-number { font-size: 32px; }
+}
+
+/* ==========================================================================
+   SHOWROOM
+   ========================================================================== */
+/* 2026-12-14 müşteri revizyonu (madde 2) — eski .showroom-hero (kapak metnin
+   ALTINDA, 100%'de ekran dışına taşıyordu) TAMAMEN KALDIRILDI, yerine ORTAK
+   .collection-hero-split geldi (bkz. yukarıdaki KOLEKSİYON bölümü — Tekstil/
+   Aydınlatma/Aksesuar/Mobilya ile aynı sınıf).
+   2026-12-15 müşteri revizyonu (madde 1) — "Showroom'da" artık tek bölüm:
+   başlık + paragraf + galeri (galeri eskiden ayrı "Showroom'dan" başlıklı
+   bölümdü, .showroom-gallery-section kaldırıldı — galeri kendi .gallery-grid
+   margin-top'uyla paragraftan boşluk alıyor). Adres bölümü (.showroom-info/
+   .showroom-directions) artık en altta, içerik/stil değişmedi. */
+.showroom-at-section { margin-top: var(--section-gap); }
+
+.showroom-info {
+  margin-top: var(--section-gap);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+}
+.showroom-info iframe { width: 100%; height: 400px; border: none; }
+@media (max-width: 1023px) {
+  .showroom-info { grid-template-columns: 1fr; margin-top: var(--section-gap); }
+  .showroom-info iframe { height: 280px; }
+}
+/* "Yol Tarifi Al" (item 15) — haritanın altında, tam genişlik, ortalı.
+   PAKET 4 madde 2 (2026-12-11) — "Randevu Alın" butonu eklendi, ikisi yan
+   yana (mobilde alt alta, gap aynı kalıyor). */
+.showroom-directions { margin-top: 24px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ==========================================================================
+   İLETİŞİM
+   ========================================================================== */
+.contact-grid {
+  margin-top: var(--section-gap);
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: var(--grid-gap);
+}
+@media (max-width: 1023px) {
+  .contact-grid { grid-template-columns: 1fr; margin-top: var(--section-gap); gap: 40px; }
+}
+
+/* 2026-12-14 müşteri revizyonu (ikinci tur, madde 1) — .page-intro artık sol sütunun
+   ilk elemanı: kendi varsayılan margin-top'u (var(--heading-gap), h1'in
+   hemen altına oturması için tasarlanmıştı) burada sıfırlanıyor ki sağ
+   sütundaki formun ilk satırıyla AYNI hizada başlasın; altındaki
+   .contact-info-list kendi boşluğunu bu kuraldan alıyor. */
+.contact-col > .page-intro { margin-top: 0; }
+.page-intro + .contact-info-list { margin-top: var(--heading-gap); }
+
+.contact-info-list { display: flex; flex-direction: column; gap: 28px; }
+.contact-info-item .small-label { display: block; }
+.contact-info-item .value { margin-top: 8px; display: block; font-size: 17px; color: var(--yazi); }
+
+.contact-buttons {
+  margin-top: 24px;
+  display: none;
+  gap: 12px;
+}
+@media (max-width: 1023px) {
+  .contact-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+  .btn-outline-light {
+    height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--gumus);
+    color: var(--yazi);
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+  }
+}
+
+/* 2026-12-15 müşteri revizyonu (madde 3) — form sağ sütunu boydan boya
+   kaplayıp alanlar çok yüksek/aralıklı duruyordu: max-width eklendi, alan
+   yüksekliği/aralıkları daraltıldı, Ad Soyad+Telefon ve E-posta+Proje Türü
+   ikili satırlara alındı (bkz. .form-row, aşağıda). */
+/* 2026-12-14 müşteri revizyonu (ikinci tur, madde 2) — form bir tık daha
+   küçüldü: eski max-width 480px. */
+.contact-form { display: flex; flex-direction: column; gap: 18px; max-width: 440px; }
+/* 2026-12-14 müşteri revizyonu (üçüncü tur) — form sağa yaslandı, sağ kenarı
+   .container'ın (header'daki TR/EN ile aynı) sağ kenarıyla hizalı; böylece
+   iletişim bilgileriyle arada daha geniş boşluk kalıyor. Genişlik/iç düzen
+   değişmedi (margin-left:auto, max-width aynen 440px). Sadece .contact-grid
+   iki sütunlu olduğu genişlikte (>=1024px, bkz. .contact-grid'in 1023px
+   stacking breakpoint'i) — telefonda/tablette hiç dokunulmadı. */
+@media (min-width: 1024px) {
+  .contact-form { margin-left: auto; }
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 767px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  /* 2026-12-14 müşteri revizyonu (madde 4) — koyu zemin üzerinde gri zor
+     okunuyordu, var(--yazi) yapıldı. Harf aralığı .small-label ile aynı
+     (2026-12-15 madde 3). */
+  color: var(--yazi);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--gumus);
+  /* 2026-12-14 müşteri revizyonu (ikinci tur, madde 2) — eski 40px. */
+  height: 36px;
+  font-size: 16px;
+  color: var(--yazi);
+  padding: 0;
+  font-family: inherit;
+}
+.form-field select { appearance: none; -webkit-appearance: none; border-radius: 0; }
+/* 2026-12-14 müşteri revizyonu (ikinci tur, madde 2) — eski min-height 96px. */
+.form-field textarea { height: auto; min-height: 80px; padding-top: 8px; border: 1px solid var(--gumus); }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gumus); outline: none; }
+
+.form-kvkk { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+.form-kvkk input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.form-kvkk a { border-bottom: 1px solid var(--gumus); }
+@media (max-width: 1023px) {
+  .form-kvkk { min-height: 44px; align-items: center; }
+}
+
+.btn-outline-contact {
+  /* 2026-12-14 müşteri revizyonu (ikinci tur, madde 3) — formun sağ kenarına
+     hizalanıyor (eski: flex-start). */
+  align-self: flex-end;
+  /* 2026-12-15 müşteri revizyonu (madde 3) — eski 280px, daraltılmış forma
+     göre çok genişti. 2026-12-14 ikinci tur madde 3 — eski 200px/56px. */
+  width: 160px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gumus);
+  background: transparent;
+  color: var(--yazi);
+  font-family: 'Jost', sans-serif;
+  /* 2026-12-14 müşteri revizyonu (ikinci tur, madde 3) — eski 14px. */
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.btn-outline-contact:hover { background: var(--beyaz); color: var(--zemin); }
+@media (max-width: 1023px) {
+  .btn-outline-contact { width: 100%; height: 52px; font-size: 15px; }
+}
+
+.contact-map { margin-top: var(--section-gap); height: 420px; }
+.contact-map iframe { width: 100%; height: 100%; border: none; }
+@media (max-width: 1023px) { .contact-map { margin-top: var(--section-gap); height: 300px; } }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  margin-top: var(--section-gap);
+  /* Sayfa zemini artık siyah olduğu için footer'ı antrasit (var(--kart))
+     ile ayırıyoruz — menü panelleriyle aynı "yüzey" katmanı mantığı. */
+  background: var(--kart);
+  color: var(--yazi);
+  padding: 80px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+/* Büyütüldü (eski: 56px) — "Interior & Life Style" alt yazısı okunamıyordu
+   (item 17). */
+.footer-logo img { height: 76px; }
+/* Faz B — footer sloganı (madde: footer), logonun altında, intro-line ile
+   aynı italik Cormorant Garamond stil. data-tr/data-en ile dile göre
+   değişiyor (bkz. main.js applyLang). */
+.footer-tagline { margin-top: 14px; font-size: 15px; max-width: 220px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.footer-social { display: flex; gap: 20px; }
+.footer-social a {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--yazi);
+}
+.footer-social a:hover { color: var(--beyaz); }
+.footer-social svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Faz B — alt satır artık TEK satırda, ortanca nokta "·" ile ayrılmış
+   (© 2026 Corniche İstanbul · KVKK Aydınlatma Metni · Çerez Politikası).
+   Eski ayrı TR/EN metni kaldırıldı (dil zaten header'daki anahtarla seçiliyor). */
+.footer-bottom {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--gumus);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: var(--acikgri);
+}
+.footer-bottom a { color: var(--acikgri); }
+.footer-bottom a:hover { color: var(--beyaz); }
+.footer-bottom .fb-sep { opacity: 0.6; }
+
+@media (max-width: 1023px) {
+  .site-footer { padding: 56px 0 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; text-align: left; }
+  .footer-logo img { height: 60px; }
+  .footer-col a, .footer-col span { min-height: 44px; display: flex; align-items: center; }
+  .footer-social a { width: 44px; height: 44px; }
+  .footer-bottom { flex-direction: column; gap: 10px; margin-top: 40px; }
+}
+
+/* ==========================================================================
+   SABİT WHATSAPP BUTONU (mobil)
+   ========================================================================== */
+.wa-fixed {
+  display: none;
+  position: fixed;
+  right: 16px; bottom: 16px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--kart);
+  border: 1px solid var(--gumus);
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+.wa-fixed svg { width: 22px; height: 22px; fill: var(--beyaz); }
+/* .theme-light şu an hiçbir sayfada kullanılmıyor (tüm sayfalar koyu zemin) —
+   token tutarlılığı için güncellendi, kod tabanında ölü/yedek kalıyor. */
+.wa-fixed.theme-light { background: var(--yazi); }
+.wa-fixed.theme-light svg { fill: var(--zemin); }
+body.menu-open .wa-fixed { display: none !important; }
+
+@media (max-width: 1023px) {
+  .wa-fixed { display: flex; }
+  /* madde 3 (2026-12-15 müşteri revizyonu) — buton küçüldü (56->48px) ve
+     içeriğin üstüne biniyordu (ör. Projeler'de son kart, filtre satırı
+     sonu). Sayfanın en altına buton yüksekliği + alt boşluğu kadar pay
+     ekleniyor ki son içerik/footer hiç butonun altında kalmasın. */
+  main { padding-bottom: 64px; }
+}
+
+/* ---------- touch feedback (no hover on touch) ---------- */
+@media (hover: none) {
+  a:active, button:active { opacity: 0.7; transition: opacity 100ms; }
+}
+
+/* ---------- utility ---------- */
+.mt-0 { margin-top: 0 !important; }
+.text-center { text-align: center; }
