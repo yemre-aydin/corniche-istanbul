@@ -33,9 +33,15 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      # 2026-12-22 müşteri talimatı — eskiden "." (repo kökü) yayınlanıyordu,
+      # bu yüzden kökteki iç notlar (.md dosyaları, konsept PNG'si) da internetten
+      # açılıyordu ve adres domain/site/ olacaktı. Artık sadece "site/" yayınlanıyor
+      # — adres doğrudan domain kökünden açılır (sitemap.xml/robots.txt zaten
+      # /site/ önekisiz URL varsayıyordu), kök klasördeki iç dosyalar yayına hiç
+      # girmiyor.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ./site
 
       - id: deployment
         uses: actions/deploy-pages@v4
