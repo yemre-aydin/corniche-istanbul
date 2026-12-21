@@ -3693,19 +3693,75 @@
   }
 
   /* ---------------- iletişim formu ---------------- */
+  // 2026-12-21 müşteri talimatı — TEK AYAR: avukat KVKK onayı gelince bu
+  // satırı true yap ve CONTACT_FORM_ENDPOINT'i gerçek Formspree form
+  // endpoint'iyle doldur (formspree.io hesabı/formu kurulunca elde edilir).
+  // false iken <form data-contact-form> hiç gösterilmiyor, yerine
+  // data-contact-fallback bloğu (WhatsApp/Ara/E-posta düğmeleri) çıkıyor —
+  // bkz. site/iletisim/index.html, ilgili yorum.
+  var CONTACT_FORM_LIVE = false;
+  var CONTACT_FORM_ENDPOINT = 'https://formspree.io/f/XXXXXXXX';
+
+  var CONTACT_MSG_SENDING = { tr: 'Gönderiliyor…', en: 'Sending…', de: 'Wird gesendet…' };
+  var CONTACT_MSG_SUCCESS = { tr: 'Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapacağız.', en: 'Thank you! Your message has been sent — we will get back to you shortly.', de: 'Vielen Dank! Ihre Nachricht wurde gesendet — wir melden uns in Kürze.' };
+  var CONTACT_MSG_ERROR = { tr: 'Bir şeyler ters gitti. Lütfen tekrar deneyin ya da bize WhatsApp/telefon ile ulaşın.', en: 'Something went wrong. Please try again, or reach us via WhatsApp/phone.', de: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per WhatsApp/Telefon.' };
+  var CONTACT_MSG_REQUIRED = { tr: 'Lütfen tüm alanları doldurun.', en: 'Please fill in all fields.', de: 'Bitte füllen Sie alle Felder aus.' };
+
   function initContactForm() {
     var form = document.querySelector('[data-contact-form]');
+    var fallback = document.querySelector('[data-contact-fallback]');
     if (!form) return;
-    // PAKET 4 madde 3 (2026-12-11 müşteri revizyonu) — KVKK onay kutusu
-    // kaldırıldığı için o kontrol de kaldırıldı. Gönderim sonrası mesaj artık
-    // müşterinin verdiği tek standart ifade, dil anahtarına göre TR/EN
-    // (getLang() aynı dosyada yukarıda tanımlı). Form hâlâ gerçek bir
-    // sunucuya göndermiyor (müşteri talimatı: "sadece görünüm").
+
+    if (!CONTACT_FORM_LIVE) {
+      form.hidden = true;
+      if (fallback) fallback.hidden = false;
+      return;
+    }
+
+    var statusEl = form.querySelector('[data-form-status]');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitDefaultText = submitBtn ? submitBtn.textContent : '';
+
+    function setStatus(msgObj, cls) {
+      if (!statusEl) return;
+      statusEl.className = 'form-status' + (cls ? ' ' + cls : '');
+      statusEl.textContent = L(msgObj);
+    }
+    function restoreSubmit() {
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitDefaultText;
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var isEn = getLang() === 'en';
-      alert(isEn ? "Thank you. We'll get back to you shortly." : 'Teşekkür ederiz. En kısa sürede size dönüş yapacağız.');
-      form.reset();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        setStatus(CONTACT_MSG_REQUIRED, 'is-error');
+        return;
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = L(CONTACT_MSG_SENDING);
+      }
+      setStatus(CONTACT_MSG_SENDING, 'is-sending');
+
+      fetch(CONTACT_FORM_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      }).then(function (res) {
+        if (res.ok) {
+          setStatus(CONTACT_MSG_SUCCESS, 'is-success');
+          form.reset();
+        } else {
+          setStatus(CONTACT_MSG_ERROR, 'is-error');
+        }
+        restoreSubmit();
+      }).catch(function () {
+        setStatus(CONTACT_MSG_ERROR, 'is-error');
+        restoreSubmit();
+      });
     });
   }
 

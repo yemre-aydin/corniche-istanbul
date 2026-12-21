@@ -290,8 +290,13 @@
              müşterinin verdiği liste/sıra ile güncellendi, "Proje Türü" alanı
              yeni eklendi. KVKK onay kutusu müşteri talimatıyla KALDIRILDI
              ("avukat onayından sonra eklenecek, şimdilik koyma") — avukat
-             onayı gelince form-kvkk bloğu geri eklenecek. Form hâlâ gerçek
-             gönderim yapmıyor (main.js initContactForm), sadece görünüm. -->
+             onayı gelince form-kvkk bloğu geri eklenecek.
+             2026-12-21 müşteri talimatı — form artık Formspree'ye gerçek
+             AJAX gönderimi yapabiliyor (main.js initContactForm,
+             CONTACT_FORM_LIVE tek ayarı), ama veri ABD'de saklandığı için
+             (KVKK yurt dışı aktarım) avukat onayına kadar CONTACT_FORM_LIVE
+             false kalacak ve bu <form> yerine aşağıdaki .contact-form-fallback
+             (WhatsApp/Ara/E-posta düğmeleri) gösterilecek. -->
         <form class="contact-form" data-contact-form novalidate>
           <!-- 2026-12-15 müşteri revizyonu (madde 3) — Ad Soyad+Telefon ve
                E-posta+Proje Türü ikişerli satırlarda (telefonda alt alta,
@@ -328,8 +333,25 @@
             <label for="f-message" data-tr="Mesajınız" data-en="Your Message" data-de="Ihre Nachricht">Mesajınız</label>
             <textarea id="f-message" name="message" rows="4" required></textarea>
           </div>
+          <p class="form-status" data-form-status aria-live="polite"></p>
           <button type="submit" class="btn-outline-contact" data-tr="GÖNDER" data-en="SEND" data-de="SENDEN">GÖNDER</button>
         </form>
+
+        <!-- Avukat KVKK onayına kadar form yerine gösterilen kanal düğmeleri
+             (bkz. yukarıdaki yorum + main.js CONTACT_FORM_LIVE). hidden
+             olmayan hâli main.js initContactForm tarafından açılıp kapatılıyor,
+             varsayılan olarak da (JS hiç çalışmasa bile) görünür kalsın diye
+             HTML'de hidden YOK — form zaten önde durduğu için JS'siz durumda
+             ikisi üst üste görünmez, main.js DOMContentLoaded'da hemen karar
+             veriyor. -->
+        <div class="contact-form-fallback" data-contact-fallback hidden>
+          <p class="page-intro" data-tr="Formumuz şu anda bakımda — projenizi bize aşağıdaki kanallardan iletebilirsiniz." data-en="Our form is temporarily unavailable — you can reach us through the channels below." data-de="Unser Formular ist vorübergehend nicht verfügbar — Sie erreichen uns über die folgenden Kanäle.">Formumuz şu anda bakımda — projenizi bize aşağıdaki kanallardan iletebilirsiniz.</p>
+          <div class="contact-form-fallback-buttons">
+            <a class="btn-outline-contact" href="tel:+902122822609" data-tr="Ara" data-en="Call" data-de="Anrufen">Ara</a>
+            <a class="btn-outline-contact" href="https://wa.me/905452822609" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn-outline-contact" href="mailto:info@corniche.com.tr" data-tr="E-posta Gönder" data-en="Send Email" data-de="E-Mail senden">E-posta Gönder</a>
+          </div>
+        </div>
       </div>
     </div>
 
