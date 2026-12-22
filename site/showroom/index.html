@@ -21,9 +21,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Corniche İstanbul — Yaşanan mekânlar tasarlıyoruz.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<!-- 2026-12-22 KVKK hazirligi — Jost + Cormorant Garamond Google Fonts
+     CDN'inden kendi dosyalarimiza tasindi (ziyaretci IP'si artik
+     Google'a gitmiyor), bkz. css/fonts.css. -->
+<link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-page="showroom">
@@ -251,7 +252,13 @@
         <p data-tr="Cumartesi 09:00–18:30" data-en="Saturday 09:00–18:30" data-de="Sa 09:00–18:30 Uhr">Cumartesi 09:00–18:30</p>
         <p data-tr="Pazar kapalı" data-en="Closed on Sundays" data-de="Sonntags geschlossen">Pazar kapalı</p>
       </div>
-      <iframe src="https://www.google.com/maps?q=Levent+Mah.+Ebulula+Mardin+Cad.+No:99+Be%C5%9Fikta%C5%9F+%C4%B0stanbul&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Corniche İstanbul konum haritası" data-tr-title="Corniche İstanbul konum haritası" data-en-title="Corniche Istanbul location map" data-de-title="Standortkarte von Corniche Istanbul"></iframe>
+      <!-- 2026-12-22 KVKK hazirligi — bkz. iletisim/index.html ayni blok. -->
+      <div class="map-embed" data-map-embed data-map-src="https://www.google.com/maps?q=Levent+Mah.+Ebulula+Mardin+Cad.+No:99+Be%C5%9Fikta%C5%9F+%C4%B0stanbul&output=embed" data-map-title-tr="Corniche İstanbul konum haritası" data-map-title-en="Corniche Istanbul location map" data-map-title-de="Standortkarte von Corniche Istanbul">
+        <div class="map-placeholder">
+          <p data-tr="Haritayı göstermek için Google'a bağlanılır." data-en="Showing the map connects to Google." data-de="Zum Anzeigen der Karte wird eine Verbindung zu Google hergestellt.">Haritayı göstermek için Google'a bağlanılır.</p>
+          <button type="button" class="btn-outline-contact" data-map-load-btn data-tr="Haritayı Yükle" data-en="Load Map" data-de="Karte laden">Haritayı Yükle</button>
+        </div>
+      </div>
     </div>
     <!-- "Yol Tarifi Al": müşterinin kendi tarayıcısından gönderdiği, kgmid
          (/g/11nn34mffv) ile "Corniche İstanbul" işletmesini doğrulayan gerçek

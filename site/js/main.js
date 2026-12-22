@@ -3765,6 +3765,37 @@
     });
   }
 
+  /* ---------------- harita (tıklayınca yükle) ---------------- */
+  // 2026-12-22 KVKK hazirligi — Google Maps iframe'i artik sayfa acilir
+  // acilmaz degil, ziyaretci [data-map-load-btn]'e basinca olusturuluyor;
+  // onceden rizasiz Google'a baglanti kuruluyordu (iletisim + showroom).
+  function initMapEmbeds() {
+    var embeds = document.querySelectorAll('[data-map-embed]');
+    for (var i = 0; i < embeds.length; i++) {
+      (function (wrap) {
+        var btn = wrap.querySelector('[data-map-load-btn]');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var titleObj = {
+            tr: wrap.getAttribute('data-map-title-tr'),
+            en: wrap.getAttribute('data-map-title-en'),
+            de: wrap.getAttribute('data-map-title-de')
+          };
+          var iframe = document.createElement('iframe');
+          iframe.src = wrap.getAttribute('data-map-src');
+          iframe.loading = 'lazy';
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          iframe.title = L(titleObj);
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          iframe.style.border = 'none';
+          wrap.innerHTML = '';
+          wrap.appendChild(iframe);
+        });
+      })(embeds[i]);
+    }
+  }
+
   /* ---------------- madde 1 (2026-12-10, 2. tur) ----------------
      Eski initHistoryBackLinks()/[data-back-history] (history.back() ile geri
      dönen geri linkleri) TAMAMEN KALDIRILDI — müşteri geri bildirimi:
@@ -3794,6 +3825,7 @@
     initProjectDetail();
     initWorldMap();
     initContactForm();
+    initMapEmbeds();
     initGenericLightbox();
     // dil anahtarı EN SON çalışır — yukarıdaki fonksiyonlar dinamik olarak
     // data-tr/data-en'li içerik ekleyebilir (ör. Konsept Proje etiketi,

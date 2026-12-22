@@ -2809,10 +2809,10 @@ h1 + .contact-grid { margin-top: var(--heading-gap); }
   grid-template-columns: 1fr 1fr;
   gap: var(--grid-gap);
 }
-.showroom-info iframe { width: 100%; height: 400px; border: none; }
+.showroom-info iframe, .showroom-info .map-embed { width: 100%; height: 400px; border: none; }
 @media (max-width: 1023px) {
   .showroom-info { grid-template-columns: 1fr; margin-top: var(--section-gap); }
-  .showroom-info iframe { height: 280px; }
+  .showroom-info iframe, .showroom-info .map-embed { height: 280px; }
 }
 /* "Yol Tarifi Al" (item 15) — haritanın altında, tam genişlik, ortalı.
    PAKET 4 madde 2 (2026-12-11) — "Randevu Alın" butonu eklendi, ikisi yan
@@ -2959,8 +2959,20 @@ h1 + .contact-grid { margin-top: var(--heading-gap); }
 .contact-form-fallback-buttons .btn-outline-contact { width: 100%; height: 52px; font-size: 15px; }
 
 .contact-map { margin-top: var(--section-gap); height: 420px; }
-.contact-map iframe { width: 100%; height: 100%; border: none; }
+.contact-map iframe, .contact-map .map-embed { width: 100%; height: 100%; border: none; }
 @media (max-width: 1023px) { .contact-map { margin-top: var(--section-gap); height: 300px; } }
+
+/* 2026-12-22 KVKK hazirligi — harita "tiklayinca yukle" yer tutucusu
+   (iletisim + showroom sayfalari, bkz. main.js initMapEmbeds). */
+.map-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; text-align: center; padding: 24px;
+  background: var(--kart);
+  border: 1px solid var(--gumus);
+}
+.map-placeholder p { color: var(--acikgri); font-size: 14px; max-width: 320px; }
+.map-placeholder .btn-outline-contact { align-self: center; }
 
 /* ==========================================================================
    FOOTER

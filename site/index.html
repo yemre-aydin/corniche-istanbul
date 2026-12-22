@@ -76,9 +76,10 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<!-- 2026-12-22 KVKK hazirligi — Jost + Cormorant Garamond Google Fonts
+     CDN'inden kendi dosyalarimiza tasindi (ziyaretci IP'si artik
+     Google'a gitmiyor), bkz. css/fonts.css. -->
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
@@ -374,7 +375,9 @@
      ayrıldı, fare tekerleğine bağlandı — initWheelRotate), o yüzden script'i
      de kaldırıldı. Diğer sayfalar bu script'i yüklemez; main.js oradaki halka
      kodunu window.gsap yoksa hiç çalıştırmaz. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<!-- 2026-12-22 KVKK hazirligi — GSAP cdnjs.cloudflare.com'dan kendi
+     dosyalarimiza tasindi (ziyaretci IP'si artik Cloudflare'e gitmiyor). -->
+<script src="js/vendor/gsap.min.js"></script>
 <script src="js/ring-categories.js"></script>
 <script src="js/main.js"></script>
 </body>
