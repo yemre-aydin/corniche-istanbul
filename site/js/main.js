@@ -3700,7 +3700,7 @@
   // data-contact-fallback bloğu (WhatsApp/Ara/E-posta düğmeleri) çıkıyor —
   // bkz. site/iletisim/index.html, ilgili yorum.
   var CONTACT_FORM_LIVE = false;
-  var CONTACT_FORM_ENDPOINT = 'https://formspree.io/f/XXXXXXXX';
+  var CONTACT_FORM_ENDPOINT = 'https://formspree.io/f/meakpzeg';
 
   var CONTACT_MSG_SENDING = { tr: 'Gönderiliyor…', en: 'Sending…', de: 'Wird gesendet…' };
   var CONTACT_MSG_SUCCESS = { tr: 'Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapacağız.', en: 'Thank you! Your message has been sent — we will get back to you shortly.', de: 'Vielen Dank! Ihre Nachricht wurde gesendet — wir melden uns in Kürze.' };
